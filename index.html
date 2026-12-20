@@ -141,7 +141,17 @@ figure label{position:absolute;bottom:2px;left:50%;transform:translateX(-50%);wh
 #hand em,#list em{top:8px}
 #hand small{color:#523137}
 @media(max-height:740px){#hand figure{font-size:34px;padding-top:7px}#hand figure label{font-size:9px;line-height:13px}}
-</style>
+.salon{text-align:center;background:radial-gradient(ellipse at top,#205349,transparent 70%);padding:14px 5px;border:1px solid #d5b37088;border-radius:13px;font-size:14px}
+.salon h2{font-size:29px;margin:6px auto}.salon b,.ribbon{color:#ffda8c}.ribbon{font:bold 11px system-ui;letter-spacing:3px}
+.salon button{margin:4px;padding:8px 11px;border-color:#b69861}.salon button:not(.row):first-of-type{background:#ffda8c;color:#162721}
+.salon .row{margin:7px 0;padding:5px}.salon .row span{line-height:1.35}.salon small{color:#c4dfd6}
+.lobby button{width:93%;min-height:60px;background:linear-gradient(115deg,#5b1931,#882b41);font-size:17px}
+.notice{color:#ffe7ab;background:#061e19;padding:12px;border-radius:9px}
+.minis,.reels{display:flex;justify-content:center;gap:5px;margin:10px auto 18px}
+.minis div,.reels strong{border-radius:8px;background:#fff2da;padding:6px;font:bold 24px Georgia;flex:0 1 54px;min-width:0;box-shadow:0 4px #071915}
+.minis .back{background:repeating-linear-gradient(45deg,#8b293d 0 4px,#ac4355 4px 7px);border:3px solid #fff2da;color:#fff2da;line-height:50px}
+.reels{background:#641e35;border:5px double #fdd585;border-radius:12px;padding:14px 6px}.reels strong{font-size:45px;flex-basis:28%;color:#a7243d;background:linear-gradient(#c9ae85,#fff9e6 34% 66%,#c9ae85)}
+figure.vipcard{border:3px double #b07319;box-shadow:inset 0 0 12px #ebb645;background:linear-gradient(135deg,#fff1ad,var(--paper),#ffd680)}figure.vipcard label{background:#56243a;color:#ffe4a0}</style>
 <main><header><strong>Velvet Ace</strong><button id=stage onclick="routeView()"></button><button id=sound onclick="toggle()">Audio uit</button><button onclick="help.showModal()">?</button></header>
 <div id=arena><section><div><span id=who></span> <span id=life></span><i><b id=bar></b></i></div></section>
 <div id=jin><div class=actor></div></div>
@@ -150,12 +160,12 @@ figure label{position:absolute;bottom:2px;left:50%;transform:translateX(-50%);wh
 <nav><span id=guard></span><span id=intent></span></nav></div>
 <div id=info></div><div id=hand></div>
 <footer><div id=power></div><button id=use onclick="play()">Speel kaart</button><button onclick="endTurn()">Einde beurt</button></footer><aside id=stats onclick="guide(true)"></aside></main>
-<dialog id=hall></dialog><dialog id=help><h2>Velvet Ace · 1.2</h2><p><button onclick="guide(false)">30 kaarten</button><button onclick="guide(true)">Mijn deck</button></p>
-<p><button onclick="routeView()">Route en vijanden</button></p>Elke speler heeft 30 eigen kaarten. De kleur en het embleem geven de speler aan. Speel dezelfde waarde voor +5 schade of hetzelfde symbool voor +3 schild ten opzichte van de vorige kaart in deze beurt. Tik op een doel, kies een kaart en tik op Speel kaart. Schild vervalt na je beurt. Versla acht groepen. Volg de gele lijnen naar de Bank. Bekijk een locatie en kies Ga hierheen. Je verdient 18 fiches per gevecht en 38 voor een elite. Alleen elites garanderen een legendarische kaart bij de beloningen. Na een overwinning herstel je 4 HP, tot maximaal 40. Alleen in kisten na gevecht 3 en 6 kun je één kaart verbeteren of 14 HP herstellen. Bij verlies vervallen alle kaarten en upgrades van deze reeks. De pagina herladen start ook een nieuwe reeks.
+<dialog id=hall></dialog><dialog id=help><h2>Velvet Ace · 1.3</h2><p><button onclick="guide(false)">32 kaarten</button><button onclick="guide(true)">Mijn deck</button></p>
+<p><button onclick="routeView()">Route en vijanden</button></p>Elke speler heeft 30 gewone en 2 VIP-kaarten. De kleur en het embleem geven de speler aan. Speel dezelfde waarde voor +5 schade of hetzelfde symbool voor +3 schild ten opzichte van de vorige kaart in deze beurt. Na gevecht 2, 5 en 7 bezoek je de club. Win met 21 of draai drie dezelfde symbolen voor VIP-kaarten. Verlies met 21 verplicht je tot een extra duel. Tik op een doel, kies een kaart en tik op Speel kaart. Vanaf beurt 6 stijgt de aanval van elke vijand iedere beurt met 2. Schild vervalt na je beurt. Versla acht groepen. Volg de gele lijnen naar de Bank. Bekijk een locatie en kies Ga hierheen. Je verdient 18 fiches per gevecht en 38 voor een elite. Alleen elites garanderen een legendarische kaart bij de beloningen. Na een overwinning herstel je 2 HP, tot maximaal 40. Alleen in kisten na gevecht 3 en 6 kun je één kaart verbeteren of 9 HP herstellen. Bij verlies vervallen alle kaarten en upgrades van deze reeks. De pagina herladen start ook een nieuwe reeks.
 <p>Het pantser van vijanden vangt directe schade op. Gif en bloeding gaan erdoorheen. Tik bovenin op het gevechtsnummer voor de aanvalspatronen.</p>
 <p>Gif doet vóór de aanval schade en neemt daarna met 1 af. Bloeding doet twee beurten schade. Hitte ontploft bij 5 voor 12 schade. Bluf verlaagt de huidige aanval.</p>
 <button onclick="help.close()">Terug</button><button onclick="lobby()">Opnieuw</button></dialog>
-<dialog id=book><nav><button onclick="guide(false)">Alle 30</button><button onclick="guide(true)">Deck</button><button onclick="book.close()">Sluit</button></nav><div id=list></div></dialog>
+<dialog id=book><nav><button onclick="guide(false)">Alle 32</button><button onclick="guide(true)">Deck</button><button onclick="book.close()">Sluit</button></nav><div id=list></div></dialog>
 <dialog id=detail></dialog><dialog id=result></dialog><dialog id=road></dialog>
 <script>
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -166,30 +176,30 @@ function toggle(){audio??=new AudioContext();audio.resume();on=!on;sound.textCon
 function tone(f,g){if(!on)return;let a=audio.createOscillator(),v=audio.createGain(),t=audio.currentTime;a.type='triangle';a.connect(v);v.connect(audio.destination);a.frequency.value=f;a.frequency.exponentialRampToValueAtTime(g,t+.23);v.gain.value=.18;v.gain.exponentialRampToValueAtTime(.001,t+.28);a.start();a.stop(t+.3)}
 const themes=['#69e7c7','#ffcf69','#ff98b4','#8acbff'],marks=['★','♛','♥','⚔'],styles=['Bluf en energie','Schild en tegenaanval','Gif en herstel','Bloeding en hitte']
 const collections=[
-`Grap:d6/9,bonus4,w1 Masker:s6/9,w2 Ramp:d12/18,e1 Leugen:d4/7,w6/8 Fooi:d2/4,w1
-Rook:p4/6,w2 Kaap:d5/8,e1 Knipoog:w9/12,s2 Lont:d4/6,h3,w2
+`Grap:d6/9,bonus4,w1 Masker:s5/8,w1 Ramp:d12/18,w2 Leugen:d4/7,w6/8 Fooi:d2/4,w1
+Rook:p4/6,w2 Kaap:d5/8,w2 Knipoog:w9/12,s2 Lont:d4/6,h3,w2
 Duet:d9/13,w2,a1 Rondje:d2/3,w1,a1 Geluk:l4/6,e1 Illusie:s12/18,e1 Truc:w6/9,a1
 Venijn:p4/6,d3,w2 Fopper:d10/14,b3,e1 Stilte:d4/7,w8,a1 Inzet:s4/6,d4/7,w2
 Encore:l3/5,s4,e1 Mist:p4/6,w3,a1 Circus:h3/5,d6,w2,a1 Grollen:d16/22,h5,e1
 Streek:d7/11,w4,hunt7 Wissel:s9/14,w5,e1,a1 Jackpot:d32/44,e2 Pauze:w99,a1,s5/11,e1
 Finale:d19/26,a1,h5,e1 Applaus:l9/13,s3,e1 Chaos:d12/18,rage12,e1 Fiche:e1/2,s2`,
-`Scepter:d6/9,bonus4 Garde:s8/12 Vonnis:d13/19,s5 Bevel:d4/6,w4/6,s2 Tol:d2/4,s2
+`Scepter:d6/9,bonus4 Garde:s6/9 Vonnis:d13/19,s2 Bevel:d4/6,w4/6,s2 Tol:d2/4,s2
 Gracht:p4/6,s3 Lans:d5/8,b2,s2 Schild:w5/8,s6 Smid:d4/6,h3,s3
-Legioen:d9/13,s4,a1 Trom:d1/3,s2,a1 Zegen:l4/6,s4 Burcht:s18/25 Wet:w4/6,s4,a1
+Legioen:d9/13,s4,a1 Trom:d1/3,s2,a1 Zegen:l4/6,s4 Burcht:s14/20 Wet:w4/6,s4,a1
 Adder:p3/5,d4,s3 Bijl:d10/15,b4,s4 Orde:d5/8,w5,s4,a1 Vaandel:s5/8,d5/7
 Rust:l3/5,s7 Beleg:p4/7,s5,a1 Pek:h3/5,d6,s4,a1 Kroon:d16/22,h5,s6
 Wacht:d8/12,bonus4 Bastion:s15/20,w3,a1 Troon:d33/45,s10 Decreet:w99,a1,s9/16
 Invasie:d20/27,a1,h5,s7 Pantser:l8/12,s10 Eed:d14/19,rage12,s6 Reserve:e1/2,s3`,
-`Doorn:d6/9,bonus4,p1 Roos:s6/9,l1 Vloek:d11/16,p5 Kus:d4/6,w4,l1 Prik:d2/4,p1
+`Doorn:d6/9,bonus4,p1 Roos:s7/10,l2 Vloek:d12/17,p5,s2 Kus:d4/6,w4,l1 Prik:d2/4,p1
 Gif:p6/8 Rank:d4/6,b3,l1 Sluier:w7/10,l2 Gloed:d5/7,h3,l1
 Tuin:d8/12,p3,a1 Pollen:p2/3,a1 Nectar:l6/9 Mantel:s13/19,l3 Charme:w4/7,p2,a1
 Cobra:p5/7,d3 Schaar:d9/14,b5,l2 Droom:p4/6,w6,a1 Bloei:s4/6,d4/7,l1
 Balsem:l5/7,s4 Storm:p6/9,a1 Lente:h3/5,d6,l2,a1 Passie:d16/21,h5,l4
 Bramen:d7/11,p2,hunt7 Hof:s10/15,w4,l3,a1 Hart:d30/42,l7 Hypnose:w99,a1,l4/7
 Distel:d18/25,a1,p7 Elixer:l12/17,s3 Wrok:d12/17,rage12,p4 Druppel:e1/2,l1`,
-`Degen:d6/9,bonus4,b1 Pareer:s6/9,d2 Uitval:d12/17,b3 Schijn:d5/8,w4 Tik:d3/5
-Brand:d3/5,h3/5 Snede:d4/6,b4/5 Duik:w6/9,s3,d2 Vonk:d5/7,h4
-Salvo:d8/12,b2,a1 Splinter:d1/3,h1,a1 Adem:l4/6,s2 Vest:s14/20,d3 Zand:w5/8,h2,d1,a1
+`Degen:d6/9,bonus4,b1 Pareer:s9/12,d2 Uitval:d12/17,b3,s3 Schijn:d5/8,w4 Tik:d3/5
+Brand:d3/5,h3/5 Snede:d4/6,b4/5,l2 Duik:w6/9,s3,d2 Vonk:d5/7,h4
+Salvo:d8/12,b2,a1 Splinter:d1/3,h1,a1 Adem:l4/6,s2 Vest:s16/22,d4 Zand:w5/8,h2,d1,a1
 Punt:p3/5,d6 Dolk:d10/14,b6 Flits:d6/9,w5,h2,a1 Sprong:s3/5,d6/9
 Kamp:l3/5,s5,d2 Kerven:b4/6,d3,a1 Vuur:h4/5,d7,a1 Kometen:d19/25,h5
 Jacht:d9/13,hunt7 Linie:s10/15,w3,d4,a1 Duel:d34/46,b4 Ontwijk:w99,a1,d5/9
@@ -207,6 +217,13 @@ function theme(i){return '--deck:'+themes[i]+';--paper:color-mix(in srgb,'+theme
 const costs=[1,1,2,1,0,1,1,1,1,2,0,1,2,1,1,2,2,1,1,2,2,2,1,2,3,2,3,2,2,0]
 const ranks=[0,0,1,0,0,0,0,0,0,1,0,0,0,1,1,1,1,0,1,1,1,2,1,1,2,2,2,1,2,1]
 const colors=['#a2e3cd','#efaaa2','#f4c578'],rarity=['Gewoon','Zeldzaam','Legendarisch'],ids=names.map((_,i)=>i)
+const extras=[
+[['Mirage',{d:11,w:5,e:1,all:1}],['Wild',{d:16,e:2}]],
+[['Regalia',{s:15,d:12,bonus:4}],['Keizer',{s:10,w:6,all:1}]],
+[['Lotus',{p:8,l:4,all:1}],['Serum',{d:15,l:7}]],
+[['Sabel',{d:11,b:5,all:1}],['Magma',{d:17,h:5}]]]
+extras.forEach((a,i)=>a.forEach(([name,data])=>collections[i].push({name,make:u=>{let a={...data};let k=a.d?'d':a.s?'s':'p';a[k]+=u*(k==='p'?3:5);return a}})))
+costs.push(2,2);ranks.push(3,3);colors.push('#ffda85');rarity.push('VIP')
 let owned,plus,offers
 const foes=[
 ['Dief',10,[4,6,3],'Zwakke openingsaanval.'],
@@ -220,11 +237,15 @@ const foes=[
 ['Schutter',18,[0,12,3],'Richt eerst en schiet daarna.'],
 ['Baron',48,[7,11,5],'Elite · 5 pantser bij elke derde beurt.'],
 ['Graaf',58,[6,9,13],'Elite · Aanval groeit elke drie beurten met 3.'],
-['Bank',79,[8,11,15,5],'Eindbaas · 5 pantser in beurt 1, 5, 9… en +3 aanval onder 40 HP.']]
+['Bank',79,[8,11,15,5],'Eindbaas · 5 pantser in beurt 1, 5, 9… en +3 aanval onder 92,5 HP.'],['Incasseerder',44,[8,11,15],'Elke drie beurten +3 aanval.']]
+foes.forEach((f,i)=>{
+ f[1]=[31,39,37,31,36,28,47,37,34,105,123,185,44][i]
+ if(i!==12)f[2]=f[2].map(n=>n?n+(i===11?5:i>=9?6:4):0)
+})
 let route,phase
 const position=id=>id%3*50+'% '+Math.floor(id/3)*100/3+'%'
 let bonus=0,pathRows,step,trail,credits,elite,stock,events,paid,tonic
-const stops={shop:['MARKT','Fichebalie','#61efff','Koop kaarten en een herstelkit met je fiches.'],rest:['RUST','VIP-lounge','#70ffd5','Herstel tot 12 HP of begin het volgende gevecht met 8 schild.'],event:['?','Mysterie','#dc96ff','Een onbekende ontmoeting. Je kunt altijd weglopen.']}
+const stops={shop:['SHOP','Kaartenshop','#61efff','Koop kaarten en een herstelkit met je fiches.'],rest:['RUST','VIP-lounge','#70ffd5','Herstel tot 8 HP of begin het volgende gevecht met 8 schild.'],event:['?','Mysterie','#dc96ff','Een onbekende ontmoeting. Je kunt altijd weglopen.']}
 function buildMap(){
 bonus=0;credits=20;trail=[0];step=0;events=shuffle([0,1,2]);elite=false
 let [a,b,c]=shuffle([1,2,4]),[d,e,f]=shuffle([6,7,8])
@@ -243,6 +264,7 @@ return [kind,x.map(id=>foes[id][0]).join(' + '),x[0]>=9?'#ff9678':'#ff9aca',x.ma
 }
 function routeView(){
 if(busy)return
+if(side){alert('Incasseerder · 8 / 11 / 15 schade, daarna herhaling met telkens 3 extra schade per cyclus.');return}
 let choosing=phase==='map'
 road.innerHTML='<header><strong>Salon ♠</strong><span>'+hp+'/40 HP</span><span style="color:gold">'+credits+' ♢</span><button onclick="guide(true)">Deck</button></header><div id=scrollmap><div id=city></div></div><div id=dock></div>'
 let x=(r,j)=>(j+.5)*100/pathRows[r].length,y=r=>95-r*9,lines='',nodes=''
@@ -268,32 +290,127 @@ road.querySelector('.selected')?.classList.remove('selected')
 if(ok)document.getElementById('p'+r+'_'+j).classList.add('selected')
 dock.innerHTML='<b>'+label+'</b> · '+kind+'<br>'+desc+'<div>'+(phase==='map'?'<button onclick="routeView()">Overzicht</button>':'<button onclick="road.close()">Terug naar spel</button>')+(ok?'<button class=go onclick="travel('+r+','+j+')">Ga hierheen</button>':'')+'</div>'
 }
-function toMap(){result.close();phase='map';routeView()}
+function toMap(){if([2,5,7].includes(round)&&!visited.has(round)){visit();return}result.close();phase='map';routeView()}
 function travel(r,j){
 if(!available(r,j))return
 step=r;trail.push(j);road.close();let v=pathRows[r][j]
 if(Array.isArray(v)){elite=v[0]===9||v[0]===10;route[round]=v;start(round+1);return}
 phase=v;result.showModal()
-if(v==='shop'){stock=shuffle(ids.filter(k=>!owned.includes(k)&&ranks[k]<2)).slice(0,3);if(stock.every(k=>price(k)>credits)){let cheap=ids.find(i=>!ranks[i]&&!owned.includes(i));if(cheap!=null)stock[0]=cheap}tonic=true;shopView()}
-if(v==='rest'){let n=Math.min(12,40-hp);panel('VIP-lounge','Even weg van de tafel. Kies één voordeel. Je hebt '+hp+'/40 HP.','<button onclick="restAt(false)" '+(n?'':'disabled')+'>Herstel '+n+' HP</button><button onclick="restAt(true)">Start met 8 schild</button>')}
+if(v==='shop'){casinoShop=false;newStock();shopView()}
+if(v==='rest'){let n=Math.min(8,40-hp);panel('VIP-lounge','Even weg van de tafel. Kies één voordeel. Je hebt '+hp+'/40 HP.','<button onclick="restAt(false)" '+(n?'':'disabled')+'>Herstel '+n+' HP</button><button onclick="restAt(true)">Start met 8 schild</button>')}
 if(v==='event')mystery()
 }
 function restAt(armor){
 if(phase!=='rest')return
-if(armor)bonus=8;else hp=Math.min(40,hp+12)
+if(armor)bonus=8;else hp=Math.min(40,hp+8)
 toMap()
 }
 function panel(title,body,actions=''){
 result.innerHTML='<h2>'+title+'</h2><p>'+body+'</p>'+actions+'<p><button class=go onclick="toMap()">Verder op de kaart</button></p>';result.scrollTop=0
 }
-function price(k){return ranks[k]?44:28}
-function shopView(){
-panel('Fichebalie',credits+' fiches · '+hp+'/40 HP',stock.map(k=>row(k,'buy').replace('<button','<button '+(credits<price(k)?'disabled':'')).replace('<span>','<span><b>'+price(k)+' ♢</b> · ')).join('')+(tonic?'<button onclick="buy(-1)" '+(credits<18||hp===40?'disabled':'')+'>Kit · +8 HP · 18 ♢</button>':'')+'<button onclick="guide(true)">Deck</button>')
+let visited,side,spins,played,casinoShop,shoe,playerCards,house,unlocked,rolls,note
+const vip=[30,31]
+function loadVIP(){
+ try{unlocked=new Set(JSON.parse(localStorage.getItem('velvet.vip.'+hero)||'[]'))}catch{unlocked=new Set}
 }
+function prize(){
+ let k=shuffle(vip.filter(k=>!owned.includes(k)).sort())[0]
+ if(k==null){credits+=32;return 'Beide VIP-kaarten in je deck · +32 fiches'}
+ if(unlocked.has(k))k=vip.find(x=>!unlocked.has(x))??k
+ owned.push(k);unlocked.add(k)
+ let saved=true
+ try{localStorage.setItem('velvet.vip.'+hero,JSON.stringify([...unlocked]))}catch{saved=false}
+ return 'VIP · '+names[k]+' in je deck! '+desc(spec(k))+(saved?' · Ook vrijgespeeld voor de shop.':' · Alleen deze reeks.')
+}
+function btn(t,fn,off=false){return '<button '+(off?'disabled':'')+' onclick="'+fn+'">'+t+'</button>'}
+function salon(title,body){
+ if(!result.open)result.showModal()
+ result.innerHTML='<div class="salon"><div class="ribbon">♠　VELVET ACE　♠</div><h2>'+title+'</h2><p>'+hp+' / 40 HP　 •　 <b>♦ '+credits+' fiches</b></p>'+body+'</div>'
+ result.scrollTop=0
+}
+function newStock(){
+ stock=[0,1,1,2].reduce((a,r)=>{let k=shuffle(ids.filter(k=>ranks[k]===r&&!owned.includes(k)&&!a.includes(k)))[0];if(k!=null)a.push(k);return a},[])
+ tonic=true
+}
+function visit(){
+ visited.add(round);spins=2;played=false;casinoShop=true;newStock();rolls=['♠','7','♥'];lounge()
+}
+function lounge(){
+ phase='lounge'
+ salon('Club Royale','<div class="lobby">'+btn('♛　Kaartenshop','shopView()')+btn('7 7 7　 Gokmachine · '+spins+'×','slotView()',!spins)+btn('A ♠　 Blackjack · 10 ♦','bjIntro()',played||credits<10)+'</div><p>Win VIP-kaarten voor je deck en speel ze vrij voor latere aankopen. Alleen fictieve fiches.</p><p>Bij verlies met 21 moet je de Incasseerder verslaan.</p>'+btn('Verder op de route','toMap()'))
+}
+function shopView(){
+ phase='shop'
+ let sale=stock.concat(vip.filter(k=>unlocked.has(k)&&!owned.includes(k)))
+ salon('Kaartenshop','<small>Tik op een kaart om de aankoop te bekijken.</small>'+sale.map(k=>row(k,'confirmSale').replace('<span>','<span><b>'+price(k)+' ♦</b> · ')).join('')+(tonic?btn('Herstel 6 HP · 24 ♦','buy(-1)',credits<24||hp===40):'')+btn('Deck','guide(true)')+btn(casinoShop?'Terug naar de club':'Verder',casinoShop?'lounge()':'toMap()'))
+}
+function confirmSale(k){
+ if(phase!=='shop')return
+ salon('Kaart kopen',row(k,'inspectCard')+'<p>'+desc(spec(k))+'</p>'+btn('Koop · '+price(k)+' ♦','buy('+k+')',credits<price(k))+btn('Terug','shopView()'))
+}
+function price(k){return [24,39,65,58][ranks[k]]}
 function buy(k){
-let kit=k===-1,p=kit?18:price(k)
-if(phase!=='shop'||credits<p||(kit?!tonic||hp===40:!stock.includes(k)))return
-credits-=p;if(kit){hp=Math.min(40,hp+8);tonic=false}else{owned.push(k);stock=stock.filter(i=>i!==k)}shopView()
+ let cost=k<0?24:price(k)
+ if(phase!=='shop'||credits<cost||(k<0?!tonic||hp===40:owned.includes(k)||!(stock.includes(k)||unlocked.has(k))))return
+ credits-=cost
+ if(k<0){tonic=false;hp=Math.min(40,hp+6)}
+ else{owned.push(k);stock=stock.filter(x=>x!==k)}
+ tone(400,800);shopView()
+}
+function slotView(msg='Vier symbolen · twee kansen per bezoek'){
+ phase='slots'
+ salon('Lucky Seven','<div class="reels">'+rolls.map(x=>'<strong>'+x+'</strong>').join('')+'</div><p class="notice">'+msg+'</p><p>Drie gelijk · VIP-kaart (6,25%)<br>Twee gelijk · 12 fiches (56,25%)<br>Allemaal anders · geen prijs</p>'+btn('Draai · 12 ♦ ('+spins+' over)','spin()',!spins||credits<12)+btn('Club','lounge()'))
+}
+async function spin(){
+ if(phase!=='slots'||!spins||credits<12)return
+ phase='spinning';credits-=12;spins--
+ result.querySelectorAll('button').forEach(b=>b.disabled=true)
+ let symbol=()=> '7♥♣♦'[Math.floor(Math.random()*4)]
+ rolls=Array.from({length:3},symbol)
+ let cells=[...result.querySelectorAll('.reels strong')]
+ for(let n=0;n<15&&!slow;n++){
+ cells.forEach((c,j)=>c.textContent=n<6+j*4?symbol():rolls[j]);if(n%4===0)tone(320+n*20,440);await delay(76)
+ }
+ let count=new Set(rolls).size
+ if(count===2)credits+=12
+ slotView(count===1?prize():count===2?'Paar · inzet terug!':'Geen prijs deze keer.')
+}
+function bjIntro(){
+ phase='rules'
+ salon('Blackjack','<p>Kom dichter bij 21 dan de dealer. Aas telt als 1 of 11. Plaatjes tellen als 10. De dealer past bij 17 of hoger. Een natuurlijke 21 wint van een gewone 21.</p><p>Winst · 20 fiches en een VIP-kaart<br>Gelijk · inzet terug</p><p class="notice">Verlies of boven 21? Verplicht duel met de Incasseerder ('+collectorHP()+' HP). Geen herstel vooraf.</p>'+btn('Deel · 10 ♦','deal21()')+btn('Terug','lounge()'))
+}
+function total(cards){
+ let sum=0,aces=0
+ cards.forEach(c=>{let v=c%13+1;sum+=Math.min(v,10);if(v===1)aces++})
+ return sum+(aces&&sum<=11?10:0)
+}
+function deal21(){
+ if(phase!=='rules'||played||credits<10)return
+ played=true;credits-=10;phase='21';shoe=shuffle(Array.from({length:52},(_,i)=>i))
+ playerCards=[shoe.pop(),shoe.pop()];house=[shoe.pop(),shoe.pop()]
+ if(total(playerCards)===21||total(house)===21)settle()
+ else table()
+}
+function cards21(a,hide){
+ return '<div class="minis">'+a.map((c,i)=>hide&&i?'<div class="back">♠</div>':'<div style="color:'+([1,3].includes(Math.floor(c/13))?'#b43243':'#143a35')+'">'+('A 2 3 4 5 6 7 8 9 10 J Q K'.split(' ')[c%13])+'<br>'+'♠♥♣♦'[Math.floor(c/13)]+'</div>').join('')+'</div>'
+}
+function table(msg=''){
+ salon('Blackjack','Dealer · '+(msg?total(house):'?')+cards21(house,!msg)+'Jij · '+total(playerCards)+cards21(playerCards,false)+(msg?'<p class="notice">'+msg+'</p>'+(phase==='debt'?btn('Vecht tegen de Incasseerder','duel()'):btn('Terug naar de club','lounge()')):btn('Kaart nemen','hit21()')+btn('Passen','settle()')))
+}
+function hit21(){if(phase!=='21')return;playerCards.push(shoe.pop());if(total(playerCards)>=21)settle();else table()}
+function settle(){
+ if(phase!=='21')return
+ let a=total(playerCards),natural=a===21&&playerCards.length===2
+ if(a<=21&&!natural)while(total(house)<17)house.push(shoe.pop())
+ let b=total(house),r=a>21?-1:b>21?1:a-b||(+!!natural-Number(b===21&&house.length===2))
+ phase=r<0?'debt':'settled'
+ if(r>=0)credits+=r?20:10
+ table(r<0?(a>21?'Boven 21!':'Dealer wint.')+' Verplicht duel · '+collectorHP()+' HP':r?'Gewonnen · +20 fiches! '+prize():'Gelijk · 10 fiches terug.')
+}
+function collectorHP(){return 56+round*4}
+function duel(){
+ if(phase!=='debt')return
+ side=true;foes[12][1]=collectorHP();start(round)
 }
 function mystery(){
 paid=events.pop()
@@ -312,7 +429,7 @@ if(paid===1){hp=Math.min(40,hp+16);credits-=12;msg='Behandeling voltooid.'}
 if(paid===2){let k=shuffle(ids.filter(i=>ranks[i]&&!owned.includes(i)))[0];hp-=3;owned.push(k);msg=nameOf(k)+' toegevoegd. '+desc(spec(k))}
 phase='deal';panel('Transactie voltooid',msg+'<br>'+hp+' HP · '+credits+' ♢')
 }
-const heroes=['Joker','Koning','Vrouw','Boer'],perks=['+1 energie in beurt één','Start met 6 schild','Herstel 1 HP vanaf beurt 2','+2 per directe aanval']
+const heroes=['Joker','Koning','Vrouw','Boer'],perks=['+1 energie in beurt één','Start met 3 schild','Herstel 1 HP vanaf beurt 2','+2 per directe aanval']
 let hero=0,last=-1
 function portrait(i){
 const D='#101c28',G='#ffd078',W='#fff0ce',R='#e24152',B='#38455b',M='#66e3c2',L='#b398fa',S='#bcd9e1',O='#ff853a'
@@ -349,46 +466,46 @@ return `<svg viewBox="-4 0 108 136" stroke="${D}" stroke-width="2" stroke-lineca
 }
 function lobby(){
 if(busy)return
-help.close();result.close();hall.innerHTML='<div class="brand">♠</div><h1>Velvet Ace</h1><p>ACHT TAFELS　•　ÉÉN BANK</p><h3>Kies je speler · 30 eigen kaarten</h3><div class="grid">'+heroes.map((h,i)=>'<button style="'+theme(i)+'" onclick="begin('+i+')">'+portrait(i)+'<b>'+marks[i]+' '+h+'</b><small>'+perks[i]+'</small><small class=focus>'+styles[i]+'</small></button>').join('')+'</div><p>Zelfde waarde geeft +5 schade.<br>Zelfde symbool geeft +3 schild.<br>Combineer binnen één beurt.</p>';hall.showModal()
+help.close();result.close();hall.innerHTML='<div class="brand">♠</div><h1>Velvet Ace</h1><p>ACHT TAFELS　•　HARD</p><h3>Kies je speler · 30 kaarten + 2 VIP</h3><div class="grid">'+heroes.map((h,i)=>'<button style="'+theme(i)+'" onclick="begin('+i+')">'+portrait(i)+'<b>'+marks[i]+' '+h+'</b><small>'+perks[i]+'</small><small class=focus>'+styles[i]+'</small></button>').join('')+'</div><p>Zelfde waarde geeft +5 schade.<br>Zelfde symbool geeft +3 schild.<br>Combineer binnen één beurt.</p>';hall.showModal()
 }
 hall.oncancel=e=>e.preventDefault()
 function begin(i){hero=i;names=collections[i].map(c=>c.name);document.body.style.cssText=theme(i);hall.close();who.textContent=marks[i]+' '+heroes[i];jin.firstElementChild.innerHTML=portrait(i);resetRun()}
 function resetRun(){
 if(busy)return
-owned=[0,1,3,4,2,5,6,12];plus=new Set;hp=40
+visited=new Set;side=false;casinoShop=false;loadVIP();owned=[0,1,3,4,2,5,6,12];plus=new Set;hp=40
 buildMap();route=[[0]];start(1)}
 function plan(){last=-1;if(hero===2&&turn>1)hp=Math.min(40,hp+1);
 energy=en.some(e=>e.hp&&e.id===7)&&turn%3===0?2:hero===0&&turn===1?4:3
 en.forEach(e=>{
 if(!e.hp)return
 let id=e.id,p=foes[id][2]
-e.atk=p[(turn-1)%p.length]+(id===3?turn-1:id===10?3*Math.floor((turn-1)/3):[4,11].includes(id)&&e.hp<e.max/2?3:0)
-e.armor=id===2&&turn%2?4:id===1&&turn%3===0?3:id===9&&turn%3===0||id===11&&turn%4===1?5:0
+e.atk=p[(turn-1)%p.length]+(id===3?turn-1:[10,12].includes(id)?3*Math.floor((turn-1)/3):[4,11].includes(id)&&e.hp<e.max/2?3:0)
+e.atk+=Math.max(0,turn-5)*2;e.armor=id===2&&turn%2?4:id===1&&turn%3===0?3:id===9&&turn%3===0||id===11&&turn%4===1?5:0
 })}
 function desc(a){return (a.all?'Alle doelen · ':'')+Object.entries({d:'schade',s:'schild',w:'bluf',p:'gif',b:'bloeding',h:'hitte',l:'herstel',e:'energie'}).filter(([k])=>a[k]).map(([k,n])=>a[k]===99?'aanval uit':a[k]+' '+n).join(' · ')+(a.bonus?' (+4 met schild)':a.hunt?' (+7 bij bloeding)':a.rage?' (+12 bij ≤16 HP)':'')}
 function pip(k){return ({3:8,8:3,4:25,25:4,5:18,18:5,6:20,20:6})[k]??k}function face(k){return '789TJQKA'[pip(k)%8].replace('T','10')}
 function suit(k){return '♠♥♣♦'[Math.floor(pip(k)/8)%4]}
-function art(k){return '<figure style="color:'+('♥♦'.includes(suit(k))?'#b43243':'#143a35')+'"><sub>'+face(k)+'</sub>'+suit(k)+'<label>'+marks[hero]+' '+heroes[hero]+'</label></figure>'}
+function art(k){return '<figure class="'+(k>=30?'vipcard':'')+'" style="color:'+('♥♦'.includes(suit(k))?'#b43243':'#143a35')+'"><sub>'+face(k)+'</sub>'+suit(k)+'<label>'+(k>=30?'VIP ':marks[hero]+' ')+heroes[hero]+'</label></figure>'}
 function combo(k){return last<0?0:face(k)===face(last)?5:suit(k)===suit(last)?3:0}
 function adjusted(k){let a=spec(k);if(a.d&&hero===3)a.d+=2;if(combo(k)===5)a.d=(a.d||0)+5;if(combo(k)===3)a.s=(a.s||0)+3;return a}
 function nameOf(k){return names[k]+(plus.has(k)?'+':'')}
 function guide(mine){
-list.innerHTML='<b style="grid-column:1/-1;color:var(--deck)">'+marks[hero]+' '+heroes[hero]+' · '+styles[hero]+'</b>'+(mine?owned:ids).map(k=>'<button style="--a:'+colors[ranks[k]]+'" onclick="inspectCard('+k+')"><em>'+costs[k]+'</em>'+art(k)+nameOf(k)+'</button>').join('')
+list.innerHTML='<b style="grid-column:1/-1;color:var(--deck)">'+marks[hero]+' '+heroes[hero]+' · '+styles[hero]+'</b>'+(mine?owned:[...ids,...vip]).map(k=>'<button style="--a:'+colors[ranks[k]]+'" onclick="inspectCard('+k+')"><em>'+costs[k]+'</em>'+art(k)+nameOf(k)+'</button>').join('')
 if(!book.open)book.showModal();book.scrollTop=0
 }
 function inspectCard(k){
-detail.innerHTML=art(k)+'<h2>'+nameOf(k)+'</h2>'+rarity[ranks[k]]+' · '+costs[k]+' energie'+(owned.includes(k)?' · In deck':'')+'<p>Basis — '+desc(spec(k,0))+'</p><p>Upgrade — '+desc(spec(k,1))+'</p><button onclick="detail.close()">Terug</button>'
+detail.innerHTML=art(k)+'<h2>'+nameOf(k)+'</h2>'+rarity[ranks[k]]+' · '+costs[k]+' energie'+(owned.includes(k)?' · In deck':'')+(k>=30?(unlocked.has(k)?' · Vrijgespeeld':' · Win in de club'):'')+'<p>Basis — '+desc(spec(k,0))+'</p><p>Upgrade — '+desc(spec(k,1))+'</p><button onclick="detail.close()">Terug</button>'
 detail.showModal()
 }
 function start(n){
-help.close();result.close();round=n;phase="combat";shield=(hero===1?6:0)+bonus;bonus=0;energy=3;turn=1;pick=-1;target=0;busy=false
-en=[0,1].map(i=>{let id=route[n-1][i], [name,max]=foes[id]||['',0],b=units[i]
-b.lastElementChild.innerHTML=portrait(4+(id||0));b.lastElementChild.style.setProperty('--pos',position(id??0));b.classList.toggle('fly',[0,5].includes(id));b.classList.toggle('elite',id>=9)
+help.close();result.close();round=n;phase="combat";shield=(hero===1?3:0)+bonus;bonus=0;energy=3;turn=1;pick=-1;target=0;busy=false
+en=[0,1].map(i=>{let id=(side?[12]:route[n-1])[i], [name,max]=foes[id]||['',0],b=units[i]
+b.lastElementChild.innerHTML=id===12?portrait(13).replaceAll('#7947ab','#a62839').replaceAll('#ffd078','#8cf3dd').replace('</g>','<path fill="#f3cb78" d="M22 18H74V26H22Z"/><circle cx="89" cy="44" r="10" fill="#e45457"/><text x="89" y="48" stroke="none" fill="white" text-anchor="middle" font-size="12">21</text></g>'):portrait(4+(id||0));b.lastElementChild.style.setProperty('--pos',position(id??0));b.classList.toggle('fly',[0,5].includes(id));b.classList.toggle('elite',id>=9)
 return {name,max,hp:max,id,p:0,b:0,h:0,t:0,atk:0}})
 bee.classList.toggle('solo',!en[1].hp);plan()
 deck=n===1?[...owned]:shuffle([...owned]);held=deck.splice(0,4);pile=[]
-stage.textContent=n+'/8 ◆'
-draw(n===1?'Speel '+names[1]+' en daarna '+names[0]+'.':en[0].id>=9?foes[en[0].id][3]:'Tik op '+n+'/8 voor de aanvalspatronen.')
+stage.textContent=side?'DUEL':n+'/8 ◆'
+draw(n===1?'Speel '+names[1]+', '+names[0]+' en dan '+names[3]+'.':en[0].id>=9?foes[en[0].id][3]:'Tik op '+n+'/8 voor de aanvalspatronen.')
 }
 function tick(e){return e.p+e.b}
 function aim(i){if(!busy&&en[i].hp){target=i;draw('Doel • '+en[i].name)}}
@@ -451,7 +568,7 @@ let d=tick(e);draw('Gif en bloeding · '+d+' schade')
 await attack(units[i],units[i],5,d,d>=e.hp)
 e.hp=Math.max(0,e.hp-d);e.p=Math.max(0,e.p-1);if(e.t&&!--e.t)e.b=0
 }
-retarget();if(target<0){busy=false;draw('Perron vrij');finish();return}
+retarget();if(target<0){busy=false;draw('Tafel vrij');finish();return}
 for(let [i,e] of en.entries())if(e.hp&&e.atk){
 draw(e.name+' valt aan');let loss=Math.max(0,e.atk-shield)
 await attack(units[i],jin,-1,loss,hp<=loss)
@@ -467,10 +584,12 @@ function row(k,action,up=false){
 return '<button class=row style="--a:'+colors[ranks[k]]+'" onclick="'+action+'('+k+')">'+art(k)+'<span><b style="color:var(--a)">'+names[k]+(up?'+':'')+' · '+costs[k]+' energie</b><br>'+rarity[ranks[k]]+'<br>'+(up?desc(spec(k,0))+' → ':'')+desc(spec(k,+up))+'</span></button>'
 }
 function finish(){
+if(side&&hp){for(let m of [book,detail,help,road])m.close();side=false;credits+=12;result.showModal();phase='cleared';salon('Schuld voldaan','<p>Incasseerder verslagen · +12 fiches. Je route blijft ongewijzigd.</p>'+btn('Naar de club','lounge()'));return}
+side=false
 for(let modal of [detail,book,road,help])modal.close();phase=hp&&round<8?'reward':'done'
 let html='<h2>'+(!hp?'Blut':round===8?'De Bank verslagen!':'Kies een kaart')+'</h2><p>Gevecht '+round+' / 8 · '+turn+' beurten · '+hp+' HP</p>'
 if(!hp)html+='<p>Je reeks is voorbij. Je begint opnieuw met 40 HP en acht basiskaarten.</p>'
-else if(round<8){let heal=Math.min(4,40-hp);hp+=heal;let cash=elite?38:18;credits+=cash;html+='<p>+'+cash+' ♢ · Herstel +'+heal+' · Nu '+hp+'/40 HP</p>'
+else if(round<8){let heal=Math.min(2,40-hp);hp+=heal;let cash=elite?38:18;credits+=cash;html+='<p>+'+cash+' ♢ · Herstel +'+heal+' · Nu '+hp+'/40 HP</p>'
 offers=shuffle(ids.filter(k=>!owned.includes(k)&&(ranks[k]<2||elite)))
 let special=offers.find(k=>ranks[k]===(elite?2:1))
 if(special!=null)offers=[special,...offers.filter(k=>k!==special)]
@@ -484,10 +603,10 @@ if(phase!=='reward')return
 if(k>=0)owned.push(k)
 if(![3,6].includes(round)){toMap();return}
 phase='chest'
-result.innerHTML='<h2>Gouden kist</h2><svg class=loot viewBox="0 0 120 90"><path fill="#442650" stroke="#ffca41" stroke-width="4" d="M5 33L21 12H99L115 33V77H5Z"/><path fill="#ffb400" d="M17 25H103V32H17ZM6 40H114V47H6ZM15 48H26V76H15ZM94 48H105V76H94Z"/><path fill="#19132b" stroke="#54ffef" stroke-width="3" d="M45 31H75V59H45Z"/><path fill="#54ffef" d="M53 41H67V48H53Z"/></svg><p>Kies één beloning. Je hebt '+hp+' van 40 HP.</p><button onclick="showUpgrades()">Kaart verbeteren</button><button onclick="repair()" '+(hp===40?'disabled':'')+'>Herstel '+Math.min(14,40-hp)+' HP</button><p><button onclick="toMap()">Kist overslaan</button></p>'
+result.innerHTML='<h2>Gouden kist</h2><svg class=loot viewBox="0 0 120 90"><path fill="#442650" stroke="#ffca41" stroke-width="4" d="M5 33L21 12H99L115 33V77H5Z"/><path fill="#ffb400" d="M17 25H103V32H17ZM6 40H114V47H6ZM15 48H26V76H15ZM94 48H105V76H94Z"/><path fill="#19132b" stroke="#54ffef" stroke-width="3" d="M45 31H75V59H45Z"/><path fill="#54ffef" d="M53 41H67V48H53Z"/></svg><p>Kies één beloning. Je hebt '+hp+' van 40 HP.</p><button onclick="showUpgrades()">Kaart verbeteren</button><button onclick="repair()" '+(hp===40?'disabled':'')+'>Herstel '+Math.min(9,40-hp)+' HP</button><p><button onclick="toMap()">Kist overslaan</button></p>'
 result.scrollTop=0
 }
-function repair(){if(phase!=='chest')return;hp=Math.min(40,hp+14);toMap()}
+function repair(){if(phase!=='chest')return;hp=Math.min(40,hp+9);toMap()}
 function showUpgrades(){
 if(phase!=='chest')return
 phase='upgrade'
