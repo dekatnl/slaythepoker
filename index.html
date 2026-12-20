@@ -169,6 +169,40 @@ figure.vipcard{border:3px double #b07319;box-shadow:inset 0 0 12px #ebb645;backg
 [data-room="3"] #bee span{width:128px}
 #stage{min-width:52px;padding:0 2px}header strong{font-size:clamp(17px,5vw,22px)}
 @media(max-height:760px){[data-room="3"] #bee.solo.elite{width:min(39%,17dvh)}}
+#hand{height:clamp(138px,20.5dvh,186px);grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:0 12px;align-items:stretch}
+#hand button,#list button{display:block;position:relative;background:none;border:none;padding:0;overflow:visible;min-width:0;height:100%;border-radius:8px;box-shadow:none}
+#hand button{rotate:var(--tilt);translate:0 var(--lift);transform-origin:50% 85%}
+#hand button:nth-child(1){--tilt:-3deg;--lift:4px}
+#hand button:nth-child(2){--tilt:-1.3deg;--lift:0px}
+#hand button:nth-child(3){--tilt:1.3deg;--lift:0px}
+#hand button:nth-child(4){--tilt:3deg;--lift:4px}
+#hand .chosen{rotate:0deg;outline:none;transform:translateY(-8px);z-index:3;filter:drop-shadow(0 0 6px var(--deck))}
+#hand .chosen .paper{outline:2px solid #fff3bb}
+#list{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 6px}
+#list button{height:auto;aspect-ratio:.586}
+.paper{--rim:var(--deck);container-type:inline-size;position:relative;isolation:isolate;width:100%;height:100%;border-radius:8px;background:linear-gradient(115deg,#fff7d4,var(--rim) 16%,#36242b 34%,var(--rim) 54%,#463126 78%,var(--rim));box-shadow:0 3px 6px #000b,0 0 0 1px #110c11;font:bold 12px Georgia;text-align:center;color:#fff4d8}
+.paper:before{content:"";position:absolute;inset:3px;border-radius:6px;background:radial-gradient(ellipse at 50% 75%,color-mix(in srgb,var(--deck) 23%,#14111b),#130f18 58%);border:1px solid #382522}
+.paper.r2,.paper.r3{--rim:#ffcc58}
+.paper.r3{box-shadow:0 0 7px #ffc342}
+.painting{position:absolute;inset:11% 4% 37%;background-position:center;background-size:cover;clip-path:polygon(0 0,100% 0,100% 83%,50% 100%,0 83%);box-shadow:inset 0 0 8px #000a}
+.paper:after{content:'';position:absolute;top:52%;height:12%;left:3%;width:94%;background:linear-gradient(90deg,#785337,#fff2b6,#9d773e);clip-path:polygon(0 0,50% 70%,100% 0,100% 16%,50% 90%,0 16%)}
+.banner,.pip,.energy,.rules,.seal{position:absolute;display:grid;place-items:center;line-height:1.08;z-index:1}
+.banner{top:2%;left:5%;right:3%;height:15%;border-radius:36% 36% 8% 8%;color:#211625;background:linear-gradient(#957253,#ffe7b5 18%,#fff0cf 42%,#c49e69 95%);box-shadow:0 2px 3px #130a16;padding-left:13%;font-family:Georgia;text-transform:uppercase;letter-spacing:-.04em}
+.energy{left:-2%;top:-1%;width:24%;aspect-ratio:1;border-radius:50%;border:1px solid #34231a;background:radial-gradient(ellipse at 36% 18%,var(--deck),#152234 77%);box-shadow:inset 0 0 0 1px #ffe4a0,0 2px 3px #000b;font-size:16cqw;color:white;text-shadow:0 1px 2px black}
+.pip{width:42%;height:12%;top:54%;left:29%;font-size:15cqw;letter-spacing:-.05em;background:linear-gradient(#d0a76e,#fff7db 40%,#efd3a1);border:1px solid #6f4920;border-radius:4px;box-shadow:0 2px 3px #0008}
+.rules{inset:66% 1% 10%;font:600 min(11.6cqw,1.35dvh)/1.08 system-ui;text-shadow:0 1px 2px black}
+.seal{bottom:2.6%;height:8%;width:100%;font-size:10cqw;color:var(--deck);letter-spacing:.04em;text-transform:uppercase}
+.row .paper{flex:none;width:79px;height:135px}.row .rules{font-size:11.5cqw}
+#detail .paper{width:185px;height:307px;margin:6px auto 16px}
+#detail .rules,#list .rules{font-size:11.5cqw}
+#detail h2{text-align:center}
+#hand:has(button:nth-child(3):last-child){padding-inline:13%}
+#hand:has(button:nth-child(3):last-child),#hand:has(button:nth-child(2):last-child),#hand:has(button:only-child){display:flex;justify-content:center;padding-inline:0}
+#hand button{flex:0 0 23%}
+#hand button:only-child{--tilt:0deg}
+#hand button:nth-child(2):last-child{--tilt:3deg}
+#hand button:nth-child(3):last-child{--tilt:3deg}
+@media(max-height:740px){#hand{height:139px}#hand .rules{font-size:10px}#hand .seal{font-size:8px}}
 </style><dialog id=popup></dialog>
 <main><header><strong>Velvet Ace</strong><button id=stage onclick="routeView()"></button><button id=sound onclick="toggle()">Audio uit</button><button onclick="help.showModal()">?</button></header>
 <div id=arena><section><div><span id=who></span> <span id=life></span><i><b id=bar></b></i></div></section>
@@ -178,7 +212,7 @@ figure.vipcard{border:3px double #b07319;box-shadow:inset 0 0 12px #ebb645;backg
 <nav><span id=guard></span><span id=intent></span></nav></div>
 <div id=info></div><div id=hand></div>
 <footer><div id=power></div><button id=use onclick="play()">Speel kaart</button><button onclick="endTurn()">Einde beurt</button></footer><aside id=stats onclick="guide(true)"></aside></main>
-<dialog id=hall></dialog><dialog id=help><h2>Velvet Ace · 1.4</h2><p><button onclick="guide(false)">32 kaarten</button><button onclick="guide(true)">Mijn deck</button></p>
+<dialog id=hall></dialog><dialog id=help><h2>Velvet Ace · 1.5</h2><p><button onclick="guide(false)">32 kaarten</button><button onclick="guide(true)">Mijn deck</button></p>
 <p><button onclick="routeView()">Route en vijanden</button></p>Elke speler heeft 30 gewone en 2 VIP-kaarten. De kleur en het embleem geven de speler aan. Speel dezelfde waarde voor +5 schade of hetzelfde symbool voor +3 schild ten opzichte van de vorige kaart in deze beurt. Na gevecht 2, 5 en 7 bezoek je de club. Win met 21 of draai drie dezelfde symbolen voor VIP-kaarten. Verlies met 21 verplicht je tot een extra duel. Tik op een doel, kies een kaart en tik op Speel kaart. Vanaf beurt 6 stijgt de aanval van elke vijand iedere beurt met 2. Schild vervalt na je beurt. In zaal II krijg je elke beurt 1 schild, vanaf III in oneven beurten ook +1 energie. De kroon in de finale herleeft één keer met 12 HP. Volg de gele lijnen naar de zaalbaas. Bekijk een locatie en kies Ga hierheen. Je verdient 18 fiches per gevecht en 38 voor een elite. Alleen elites garanderen een legendarische kaart bij de beloningen. Na een overwinning herstel je 2 HP, tot maximaal 40. Alleen in kisten na gevecht 3 en 6 kun je één kaart verbeteren of 9 HP herstellen. Bij verlies vervallen alle kaarten en upgrades van deze reeks. Je campagne wordt opgeslagen bij de start van elk gevecht.
 <p>Het pantser van vijanden vangt directe schade op. Gif en bloeding gaan erdoorheen. Tik bovenin op het gevechtsnummer voor de aanvalspatronen.</p>
 <p>Gif doet vóór de aanval schade en neemt daarna met 1 af. Bloeding doet twee beurten schade. Hitte ontploft bij 5 voor 12 schade. Bluf verlaagt de huidige aanval.</p>
@@ -525,7 +559,7 @@ function home(){
  if(busy)return
  playing=false;clock();phase='home'
  for(let m of document.querySelectorAll('dialog[open]'))m.close()
- hall.innerHTML='<div class="crest">'+portrait(1)+portrait(0)+portrait(2)+'</div><h1>Velvet Ace</h1><p>♠　 ROYALE　 •　 1.4　 ♠</p><div class="menu">'+(checkpoint?btn('Hervat · '+roman[checkpoint.chapter]+' / '+checkpoint.round,'resumeRun()'):'')+btn('Nieuwe campagne','pickMode(true)')+btn('Korte reeks · 8 gevechten','pickMode(false)')+'<div>'+btn('Speluitleg','tutorial()')+btn('Statistieken','numbers()')+'</div>'+btn('Instellingen','options()')+'</div><p>'+(canSave?'3 hoofdstukken　•　25 gevechten':'Lokale opslag niet beschikbaar')+'</p>'
+ hall.innerHTML='<div class="crest">'+portrait(1)+portrait(0)+portrait(2)+'</div><h1>Velvet Ace</h1><p>♠　 ROYALE　 •　 1.5　 ♠</p><div class="menu">'+(checkpoint?btn('Hervat · '+roman[checkpoint.chapter]+' / '+checkpoint.round,'resumeRun()'):'')+btn('Nieuwe campagne','pickMode(true)')+btn('Korte reeks · 8 gevechten','pickMode(false)')+'<div>'+btn('Speluitleg','tutorial()')+btn('Statistieken','numbers()')+'</div>'+btn('Instellingen','options()')+'</div><p>'+(canSave?'3 hoofdstukken　•　25 gevechten':'Lokale opslag niet beschikbaar')+'</p>'
  hall.showModal()
 }
 function pickMode(full){campaign=full;hall.close();lobby()}
@@ -615,12 +649,86 @@ if(chapter===2&&id<9&&turn===1)e.armor+=3
 function desc(a){return (a.all?'Alle doelen · ':'')+Object.entries({d:'schade',s:'schild',w:'bluf',p:'gif',b:'bloeding',h:'hitte',l:'herstel',e:'energie'}).filter(([k])=>a[k]).map(([k,n])=>a[k]===99?'aanval uit':a[k]+' '+n).join(' · ')+(a.bonus?' (+4 met schild)':a.hunt?' (+7 bij bloeding)':a.rage?' (+12 bij ≤16 HP)':'')}
 function pip(k){return ({3:8,8:3,4:25,25:4,5:18,18:5,6:20,20:6})[k]??k}function face(k){return '789TJQKA'[pip(k)%8].replace('T','10')}
 function suit(k){return '♠♥♣♦'[Math.floor(pip(k)/8)%4]}
-function art(k){return '<figure class="'+(k>=30?'vipcard':'')+'" style="color:'+('♥♦'.includes(suit(k))?'#b43243':'#143a35')+'"><sub>'+face(k)+'</sub>'+suit(k)+'<label>'+(k>=30?'VIP ':marks[hero]+' ')+heroes[hero]+'</label></figure>'}
+const emblems=[
+'cards mask blast die coin smoke hat eye bomb masks chips clover crystal wand snake dagger moon chip music fog tent bells fox swap jackpot clock comet star spiral chip mirror ace',
+'sceptre shield hammer flag coin wave spear shield hammer knights drum cup castle scroll snake axe scales flag moon castle flame crown helm wall throne scroll swords armor sword coins sceptre eagle',
+'vine rose skull lips dagger bottle vine mask flame roses flower cup cloak heart snake scissors moon flower bottle bolt sun heart vine castle heart eye flower bottle skull drop flower cup',
+'rapier swords sword mask coin flame dagger wing bolt arrows crystal wind armor sand spear dagger bolt wing tent blades flame comet bow wall swords wind blast shield skull boot sword comet'
+].map(x=>x.split(' '))
+const painted=new Map()
+function paint(k){
+ let key=hero*32+k
+ if(painted.has(key))return painted.get(key)
+ let seed=key*7297+438,r=()=>((seed=seed*16807%2147483647)/2147483647)
+ let motif=emblems[hero][k],ink='#200f1c',gold='#ffd074',white='#fff7d4',red='#cb2340',deep='#52172d'
+ let col=['#1ddcb4','#ffb538','#fb527c','#59bfff'][hero],tint=['#094846','#7d3816','#791a47','#163e79'][hero]
+ let hue=['#f33c38','#429aff','#ffac19','#b66aff','#24d5ab','#ff568b'][(k+hero*3)%6]
+ let p=(d,f='url(#m)',s=ink,w=1.6)=>'<path d="'+d+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+w+'"/>',c=(x,y,n,f,s=ink,w=1.6)=>'<circle cx="'+x+'" cy="'+y+'" r="'+n+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+w+'"/>'
+ let g=(x,y,z,a,body)=>'<g transform="translate('+x+' '+y+') rotate('+a+') scale('+z+')">'+body+'</g>',rep=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+ let sparkle=p('M0 -9L2 -2 7 0 2 2 0 9-2 2-7 0-2-2Z',white,'none')
+ let gem=p('M0 -24L17 0 0 24-17 0Z','url(#j)')+p('M0 -21L-4 0-14 0Z',white,'none')+p('M-4 0H15L0 22Z','#40072588','none')
+ let heart=p('M0 21C-52 -14 -12 -32 0 -13C12 -32 52 -14 0 21Z','url(#ruby)')+p('M-18 -6Q-17 -18 -7 -14','none',white,2)
+ let leaf=p('M0 0Q-25 -5 -18 -22Q0 -20 0 0Z','#20865a')+p('M0 0L-14 -17','none','#a6f783',1)
+ let petals=rep(7,i=>g(0,0,1,i*51.43,p('M0 4Q-22 -21 0 -23Q22 -21 0 4Z','url(#ruby)',deep)))
+ let rose=petals+g(0,0,.62,32,petals)+c(0,0,5,deep,gold)
+ let chip=c(0,0,22,'url(#j)')+'<circle r="18" stroke="'+white+'" stroke-width="6" stroke-dasharray="7 7.137" fill="none"/>'+c(0,0,13,'url(#j)',gold)+g(0,0,.42,0,gem)
+ let coin=c(0,0,21,'url(#m)')+c(0,0,16,'#ba641f',white)+g(0,0,1.65,0,sparkle)
+ let sword=p('M-3 23V5H3V23Z',deep)+p('M-5 8V-19L0 -29 5 -19V8Z','url(#silver)')+p('M0 -26V6H4V-17Z','#477699','none')+p('M-14 4L-6 7H6L14 4 11 12 0 10-11 12Z')+c(0,9,3,hue)+c(0,24,3,gold)
+ let wand=p('M-2 24V-13H2V24Z')+g(0,-12,.57,0,gem)+p('M-12 -19L-5 -2H5L12 -19 0 -6Z')
+ let crown=p('M-21 -15L-9 -5 0 -20 10 -5 22 -15 17 15H-17Z')+p('M-17 10H17V15H-17Z','#b75e20')+g(0,1,.34,0,gem)
+ let shield=p('M0 -23L20 -15Q22 12 0 24Q-22 12 -20 -15Z')+p('M0 -18L15 -12Q16 10 0 19Q-16 10 -15 -12Z','url(#j)')+g(0,0,.55,0,gem)
+ let mask=p('M-25 -13Q-9 -17 0 -5Q9 -17 25 -13L19 6Q10 10 5 5L0 15-5 5Q-10 10-19 6Z')+p('M-18 -6L-5 0Q-16 5 -18 -6ZM18 -6L5 0Q16 5 18 -6Z',ink)+g(0,-7,.33,0,gem)
+ let card=p('M-15 -21H15V21H-15Z',white)+g(0,0,.49,0,heart)+c(-10,-15,2,red,'none')+c(10,15,2,red,'none')
+ let eye=p('M-26 0Q0 -27 26 0Q0 27 -26 0Z',white)+c(0,0,12,'url(#j)')+c(0,0,6,ink)+c(-4,-5,3,white,'none')
+ let bottle=p('M-6 -21H6V-8C34 13 9 23 0 22C-9 23 -34 13 -6 -8Z','url(#silver)')+p('M-12 3Q0 8 12 1C25 22 -24 27 -12 3Z','url(#j)')+p('M-8 -24H8V-16H-8Z')+c(-8,9,3,white,'none')
+ let fire=p('M-14 20Q-27 6 -13 -10L-11 0Q2 -9 -3 -26Q13 -21 11 -3L18 -10Q27 8 8 21Z','url(#ruby)')+p('M-5 20Q-12 11 4 -8L4 7 11 4Q12 24 -5 20Z','#ffdf61','none')
+ let swirl=rep(5,i=>g(0,0,1,i*72,p('M0 0Q-18 -12 3 -26Q-8 -14 0 0Z','url(#j)',gold,.8)))
+ let wing=p('M-20 18Q-19 -12 23 -23L11 -7 20 -10 8 3 14 2Q2 18 -20 18Z','url(#silver)')+p('M-20 18L11 -10M-17 14L7 5','none','#376184')
+ let castle=p('M-22 18V-15H-17V-9H-12V-15H-8V-1H8V-15H12V-9H17V-15H22V18Z')+p('M-9 18V-18L0 -25 9 -18V18Z','url(#silver)')+p('M-4 18V8Q0 2 4 8V18Z',ink)
+ let cup=p('M-21 -18H21Q18 4 3 6V16L14 20H-14L-3 16V6Q-18 4 -21 -18Z')+p('M-16 -14H16Q0 15 -16 -14Z','url(#ruby)')
+ let flag=p('M-13 25V-25','none',gold,4)+p('M-12 -22Q6 -29 22 -15L12 -9 19 2Q0 -4 -12 5Z','url(#j)')+g(0,-11,.7,0,sparkle)
+ let skull=p('M-11 18L-12 10Q-28 1 -16 -15Q0 -28 16 -15Q28 1 12 10L11 18Z','url(#silver)')+c(-8,-2,5,ink)+c(8,-2,5,ink)+p('M0 2L-3 7H3ZM-5 13V18M1 13V18M6 13V18',ink)
+ let moon=p('M12 -22Q-13 -6 15 18Q-19 23 -21 -3Q-19 -24 12 -22Z')+g(9,-3,1.2,0,sparkle)
+ let bolt=p('M4 -24L-19 4H-3L-9 25 21 -5H4L16 -24Z')
+ let helm=p('M-18 10V-6Q-15 -26 0 -22Q15 -26 18 -6V10L0 22Z','url(#silver)')+p('M-17 -6L0 0 17 -6V1L0 6-17 1Z',ink)+p('M0 -22V18M-7 7V14M7 7V14','none',gold,3)
+ let trio=x=>g(-14,1,.72,-28,x)+g(14,1,.72,28,x)+g(0,2,.85,0,x)
+ let crossed=x=>g(0,0,1,-45,x)+g(0,0,1,45,x)
+ let snake=p('M-17 18C23 25 24 6 0 6C-24 6 -13 -15 8 -14','none',ink,12)+p('M-17 18C23 25 24 6 0 6C-24 6 -13 -15 8 -14','none','#52cc76',8)+p('M0 -13L9 -22 22 -14 17 -7 5 -7Z','#63cf77')+c(12,-15,2,ink)
+ let icons={
+ cards:trio(card),ace:card,mask,masks:trio(mask),blast:swirl+g(0,0,1.7,0,sparkle),die:p('M-19 -17H19V18H-19Z',white)+[-11,11].map(x=>c(x,-10,4,ink)+c(x,10,4,ink)).join('')+c(0,0,4,red),
+ coin,coins:trio(coin),smoke:swirl+g(0,3,.68,0,bottle),hat:p('M-20 -19H20L14 9H25V15H-25V9H-14Z','url(#j)')+p('M-15 1H15V8H-15Z'),eye,bomb:c(-3,4,17,'url(#j)')+p('M3 -12Q0 -25 16 -18','none',gold,4)+g(16,-18,1,0,sparkle),
+ chips:trio(chip),chip,clover:rep(4,i=>g(0,0,1,i*90,c(0,-12,10,'url(#j)')))+c(0,0,4,gold),crystal:gem,wand,snake,dagger:g(0,0,.87,38,sword),moon,music:p('M-9 14V-13L15 -20V7','none',gold,5)+c(-14,14,7,gold)+c(10,7,7,gold),fog:swirl+eye,tent:p('M-23 20L-18 -5 0 -23 18 -5 23 20Z','url(#ruby)')+p('M0 -22L10 20H-10Z'),bells:crossed(cup),fox:mask+g(0,12,.32,0,gem),swap:swirl+g(0,0,.66,12,card),jackpot:trio(coin)+g(0,-11,.7,0,crown),clock:c(0,0,22,gold)+c(0,0,18,white)+p('M0 -13V1L11 7','none',ink,4),comet:fire+g(0,9,.63,0,gem),star:g(0,0,2.7,0,sparkle),spiral:swirl,mirror:c(0,0,21,gold)+eye,
+ sceptre:wand,shield,hammer:p('M-3 24V-16H3V24Z')+p('M-20 -20H20V-4H-20Z','url(#silver)')+g(0,-12,.41,0,gem),flag,wave:swirl,spear:p('M0 25V-6','none',gold,4)+g(0,-11,.63,0,gem),knights:trio(helm),drum:chip+crossed(g(0,0,.75,0,wand)),cup,castle,scroll:g(0,0,1,0,card)+p('M-10 -15H10M-10 15H10','none',gold,4),axe:p('M0 25V-24','none',gold,5)+p('M-16 -23Q0 -13 16 -23L21 -2Q0 -12 -21 -2Z','url(#silver)'),scales:wand+g(-15,4,.43,0,cup)+g(15,4,.43,0,cup),flame:fire,crown,helm,wall:trio(castle),throne:shield+g(0,-10,.8,0,crown),swords:crossed(sword),armor:shield+g(0,0,.69,0,helm),sword,eagle:wing+g(-8,7,.55,0,crown),
+ vine:leaf+g(0,0,1,180,leaf)+g(0,0,.45,0,rose),rose,skull,lips:p('M-25 0L-9 -10 0 -6 9 -10 25 0Q0 27 -25 0Z','url(#ruby)')+p('M-18 0Q0 5 18 0','none',ink),bottle,roses:trio(rose),flower:petals+c(0,0,9,gold),cloak:p('M-11 -20H11L23 22 0 12-23 22Z','url(#ruby)')+g(0,-11,.5,0,gem),heart,scissors:crossed(g(0,-4,.79,0,sword))+c(-12,14,7,'none',gold,3)+c(12,14,7,'none',gold,3),bolt,sun:swirl+c(0,0,14,'url(#m)'),drop:p('M0 -25Q35 18 0 22Q-35 18 0 -25Z','url(#j)')+g(-6,7,.7,0,sparkle),
+ rapier:g(0,0,1,45,sword),wing,arrows:trio(sword),wind:swirl+g(0,0,.75,0,wing),sand:trio(g(0,0,.64,0,gem)),blades:crossed(sword)+g(0,0,.55,0,skull),bow:p('M-16 -20Q30 0 -16 20L-4 0Z','none',gold,3)+g(0,0,.9,90,sword),boot:p('M-12 -20H7L5 5 22 12 21 19H-16Z','url(#j)')+p('M-14 -20H10V-13H-14Z')
+ }
+ let grad=(id,a,b,d)=>'<linearGradient id="'+id+'" x2=".8" y2="1"><stop stop-color="'+a+'"/><stop offset=".46" stop-color="'+b+'"/><stop offset="1" stop-color="'+d+'"/></linearGradient>'
+ let rays=rep(29,i=>g(0,0,1,i*12.41+r()*7,p('M0 -'+(6+r()*16)+'L-2 -75H'+(r()*8)+'Z',i%3?white+'44':hue+'88','none')))
+ let stars=rep(18,()=>g(r()*116-58,r()*66-33,.12+r()*.45,r()*60,sparkle))
+ if(emblems[hero].indexOf(motif)!==k)icons[motif]=k>=30?crossed(icons[motif])+g(0,-5,.56,0,crown):k%2?trio(icons[motif]):g(-12,3,.83,-18,icons[motif])+g(13,-3,.82,18,icons[motif])
+ if(hero===3&&k===30)icons.sword=wing+g(3,0,.92,0,sword)
+ if(hero===2&&k===24)icons.heart=wing+g(0,4,.85,0,heart)+g(0,-10,.6,0,crown)
+ if(hero===1&&k===30)icons.sceptre=crossed(wand)+g(0,-3,.72,0,crown)
+ let angle=['sword','bolt','spear','wand','hammer','axe','sceptre','comet'].includes(motif)?37:r()*28-14
+ let pic='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -36 120 72" stroke-linejoin="round"><defs>'+grad('m',white,gold,'#a34408')+grad('silver',white,'#c7eafa','#517088')+grad('j',white,hue,tint)+grad('ruby','#ffa77f',red,'#740737')+'<radialGradient id="sky"><stop stop-color="'+white+'"/><stop offset=".32" stop-color="'+hue+'"/><stop offset=".74" stop-color="'+tint+'"/><stop offset="1" stop-color="'+ink+'"/></radialGradient></defs><rect x="-60" y="-36" width="120" height="72" fill="url(#sky)"/>'+rays+stars+g(0,-1,1.16,angle,icons[motif])+g(-17,-18,.9,7,sparkle)+g(19,12,.6,8,sparkle)+'</svg>'
+ if(!icons[motif])throw Error(motif)
+ let url='data:image/svg+xml,'+encodeURIComponent(pic).replaceAll('(', '%28').replaceAll(')', '%29').replaceAll("'","%27")
+ painted.set(key,url);return url
+}
+function art(k,live=false,up=plus.has(k)){
+ let a=spec(k,+up),bonus=live?combo(k):0
+ let effects=Object.entries({d:'schade',s:'schild',w:'bluf',p:'gif',b:'bloeding',h:'hitte',l:'herstel',e:'energie'}).filter(([x])=>a[x]).map(([x,t])=>a[x]===99?'Aanval uit':a[x]+' '+t)
+ if(a.all&&effects.length<3)effects.unshift('Alle doelen');else if(a.all)effects[0]='Alle • '+effects[0].replace('schade','dmg').replace('Aanval uit','stop')
+ if(a.bonus)effects.push('+4 met schild')
+ if(a.rage)effects.push('+12 bij ≤16 HP')
+ if(a.hunt)effects.push('+7 bij bloeding')
+ return '<div class="paper r'+ranks[k]+'"><div class="painting" style="background-image:url('+paint(k)+')"></div><div class="banner" style="font-size:'+Math.min(14,101/(names[k].length+(up?1:0)))+'cqw">'+names[k]+(up?'+':'')+'</div><div class="energy">'+costs[k]+'</div><div class="pip" style="color:'+('♥♦'.includes(suit(k))?'#a50d22':'#101622')+'">'+face(k)+suit(k)+'</div><div class="rules">'+effects.slice(0,3).join('<br>')+'</div><div class="seal">'+(bonus?bonus===5?'Paar +5':'Schild +3':(k>=30?'VIP ':marks[hero]+' ')+heroes[hero])+'</div></div>'
+}
 function combo(k){return last<0?0:face(k)===face(last)?5:suit(k)===suit(last)?3:0}
 function adjusted(k){let a=spec(k);if(a.d&&hero===3)a.d+=2;if(combo(k)===5)a.d=(a.d||0)+5;if(combo(k)===3)a.s=(a.s||0)+3;return a}
 function nameOf(k){return names[k]+(plus.has(k)?'+':'')}
 function guide(mine){
-list.innerHTML='<b style="grid-column:1/-1;color:var(--deck)">'+marks[hero]+' '+heroes[hero]+' · '+styles[hero]+'</b>'+(mine?owned:[...ids,...vip]).map(k=>'<button style="--a:'+colors[ranks[k]]+'" onclick="inspectCard('+k+')"><em>'+costs[k]+'</em>'+art(k)+nameOf(k)+'</button>').join('')
+list.innerHTML='<b style="grid-column:1/-1;color:var(--deck)">'+marks[hero]+' '+heroes[hero]+' · '+styles[hero]+'</b>'+(mine?owned:[...ids,...vip]).map(k=>'<button style="--a:'+colors[ranks[k]]+'" onclick="inspectCard('+k+')">'+art(k)+'</button>').join('')
 if(!book.open)book.showModal();book.scrollTop=0
 }
 function inspectCard(k){
@@ -645,7 +753,7 @@ let hit=0
 en.forEach((e,i)=>{let b=units[i];b.hidden=!e.hp;b.classList.toggle('active',i===target);if(e.hp){hit+=tick(e)>=e.hp?0:e.atk;b.firstElementChild.innerHTML=e.name+' · '+e.hp+' HP<i><b style="width:'+100*e.hp/e.max+'%"></b></i><small>Aanval '+e.atk+'</small>'+[e.armor?'Pantser '+e.armor:'',e.id===5&&turn%2===0?'Herstel 4':'',(e.id===7||chapter===3)&&turn%3===2?'Drain 1':'',e.p?'Gif '+e.p:'',e.b?'Bloed '+e.b:'',e.h?'Hitte '+e.h:''].filter(Boolean).join(' ')}})
 guard.textContent=(revive?'♛ ':'')+'Schild '+shield;intent.textContent='Aanval '+hit+' → −'+Math.max(0,hit-shield)+' LP'
 power.innerHTML=energy+'/'+(chapter>=2&&turn%2?4:3)+'<small>ENERGIE</small>';stats.textContent='BEURT '+turn+(last<0?'':' • '+face(last)+suit(last))+'   •   TREKKEN '+deck.length+'   /   AFGELEGD '+pile.length
-hand.innerHTML=held.map((k,i)=>'<button onclick="choose('+i+')" class="'+(pick===i?'chosen':'')+'" style="--a:'+colors[ranks[k]]+';opacity:'+(costs[k]>energy?.55:1)+'"><em>'+costs[k]+'</em>'+art(k)+nameOf(k)+'<small>'+(combo(k)?(combo(k)==5?'Paar +5':'Schild +3'):desc(spec(k)).replace('Alle doelen · ','').split(' · ')[0].split(' (')[0].replace('bluf','bluf').replace('aanval uit','Stilgelegd'))+'</small></button>').join('')
+hand.innerHTML=held.map((k,i)=>'<button onclick="choose('+i+')" class="'+(pick===i?'chosen':'')+'" style="--a:'+colors[ranks[k]]+';opacity:'+(costs[k]>energy?.55:1)+'">'+art(k,true)+'</button>').join('')
 let k=held[pick],a=k==null?null:adjusted(k)
 use.disabled=busy||!a||costs[k]>energy
 info.innerHTML=a?'<b>'+nameOf(k)+' → '+(a.all?'Iedereen':a.d||a.p||a.w||a.h||a.b?en[target].name:heroes[hero])+(use.disabled?' · Te weinig energie':'')+'</b>'+desc(a):'<b>'+msg+'</b>'+(busy?'':held.some(k=>costs[k]<=energy)?'Kies een kaart om het effect te bekijken.':'Tik op Einde beurt.')
@@ -713,7 +821,7 @@ turn++;shield=0;plan()
 busy=false;draw(old>hp?'Je verloor '+(old-hp)+' levens.':'Aanval geblokkeerd!')
 }
 function row(k,action,up=false){
-return '<button class=row style="--a:'+colors[ranks[k]]+'" onclick="'+action+'('+k+')">'+art(k)+'<span><b style="color:var(--a)">'+names[k]+(up?'+':'')+' · '+costs[k]+' energie</b><br>'+rarity[ranks[k]]+'<br>'+(up?desc(spec(k,0))+' → ':'')+desc(spec(k,+up))+'</span></button>'
+return '<button class=row style="--a:'+colors[ranks[k]]+'" onclick="'+action+'('+k+')">'+art(k,false,up)+'<span><b style="color:var(--a)">'+names[k]+(up?'+':'')+' · '+costs[k]+' energie</b><br>'+rarity[ranks[k]]+'<br>'+(up?desc(spec(k,0))+' → ':'')+desc(spec(k,+up))+'</span></button>'
 }
 function finish(){
  if(phase!=='combat')return
