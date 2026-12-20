@@ -180,7 +180,7 @@ figure.vipcard{border:3px double #b07319;box-shadow:inset 0 0 12px #ebb645;backg
 #hand .chosen .paper{outline:2px solid #fff3bb}
 #list{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 6px}
 #list button{height:auto;aspect-ratio:.586}
-.paper{--rim:var(--deck);container-type:inline-size;position:relative;isolation:isolate;width:100%;height:100%;border-radius:8px;background:linear-gradient(115deg,#fff7d4,var(--rim) 16%,#36242b 34%,var(--rim) 54%,#463126 78%,var(--rim));box-shadow:0 3px 6px #000b,0 0 0 1px #110c11;font:bold 12px Georgia;text-align:center;color:#fff4d8}
+.paper{--rim:var(--deck);position:relative;isolation:isolate;width:100%;height:100%;border-radius:8px;background:linear-gradient(115deg,#fff7d4,var(--rim) 16%,#36242b 34%,var(--rim) 54%,#463126 78%,var(--rim));box-shadow:0 3px 6px #000b,0 0 0 1px #110c11;font:bold 12px Georgia;text-align:center;color:#fff4d8}
 .paper:before{content:"";position:absolute;inset:3px;border-radius:6px;background:radial-gradient(ellipse at 50% 75%,color-mix(in srgb,var(--deck) 23%,#14111b),#130f18 58%);border:1px solid #382522}
 .paper.r2,.paper.r3{--rim:#ffcc58}
 .paper.r3{box-shadow:0 0 7px #ffc342}
@@ -188,21 +188,28 @@ figure.vipcard{border:3px double #b07319;box-shadow:inset 0 0 12px #ebb645;backg
 .paper:after{content:'';position:absolute;top:52%;height:12%;left:3%;width:94%;background:linear-gradient(90deg,#785337,#fff2b6,#9d773e);clip-path:polygon(0 0,50% 70%,100% 0,100% 16%,50% 90%,0 16%)}
 .banner,.pip,.energy,.rules,.seal{position:absolute;display:grid;place-items:center;line-height:1.08;z-index:1}
 .banner{top:2%;left:5%;right:3%;height:15%;border-radius:36% 36% 8% 8%;color:#211625;background:linear-gradient(#957253,#ffe7b5 18%,#fff0cf 42%,#c49e69 95%);box-shadow:0 2px 3px #130a16;padding-left:13%;font-family:Georgia;text-transform:uppercase;letter-spacing:-.04em}
-.energy{left:-2%;top:-1%;width:24%;aspect-ratio:1;border-radius:50%;border:1px solid #34231a;background:radial-gradient(ellipse at 36% 18%,var(--deck),#152234 77%);box-shadow:inset 0 0 0 1px #ffe4a0,0 2px 3px #000b;font-size:16cqw;color:white;text-shadow:0 1px 2px black}
-.pip{width:42%;height:12%;top:54%;left:29%;font-size:15cqw;letter-spacing:-.05em;background:linear-gradient(#d0a76e,#fff7db 40%,#efd3a1);border:1px solid #6f4920;border-radius:4px;box-shadow:0 2px 3px #0008}
-.rules{inset:66% 1% 10%;font:600 min(11.6cqw,1.35dvh)/1.08 system-ui;text-shadow:0 1px 2px black}
-.seal{bottom:2.6%;height:8%;width:100%;font-size:10cqw;color:var(--deck);letter-spacing:.04em;text-transform:uppercase}
-.row .paper{flex:none;width:79px;height:135px}.row .rules{font-size:11.5cqw}
+.energy{left:-2%;top:-1%;width:24%;aspect-ratio:1;border-radius:50%;border:1px solid #34231a;background:radial-gradient(ellipse at 36% 18%,var(--deck),#152234 77%);box-shadow:inset 0 0 0 1px #ffe4a0,0 2px 3px #000b;font-size:1.6em;color:white;text-shadow:0 1px 2px black}
+.pip{width:42%;height:12%;top:54%;left:29%;font-size:1.5em;letter-spacing:-.05em;background:linear-gradient(#d0a76e,#fff7db 40%,#efd3a1);border:1px solid #6f4920;border-radius:4px;box-shadow:0 2px 3px #0008}
+.rules{inset:66% 1% 10%;font:600 min(1.16em,1.35dvh)/1.08 system-ui;text-shadow:0 1px 2px black}
+.seal{bottom:2.6%;height:8%;width:100%;font-size:1em;color:var(--deck);letter-spacing:.04em;text-transform:uppercase}
+.row .paper{flex:none;width:79px;height:135px}.row .rules{font-size:1.15em}
 #detail .paper{width:185px;height:307px;margin:6px auto 16px}
-#detail .rules,#list .rules{font-size:11.5cqw}
+#detail .rules,#list .rules{font-size:1.15em}
 #detail h2{text-align:center}
-#hand:has(button:nth-child(3):last-child){padding-inline:13%}
-#hand:has(button:nth-child(3):last-child),#hand:has(button:nth-child(2):last-child),#hand:has(button:only-child){display:flex;justify-content:center;padding-inline:0}
-#hand button{flex:0 0 23%}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#hand{display:flex;justify-content:center;align-items:stretch;gap:5px;flex-shrink:0;width:100%}
+#hand button,#list button{appearance:none;-webkit-appearance:none;display:block;position:relative;box-sizing:border-box;width:100%;margin:0}
+#hand button{flex:none;width:calc(25% - 3.75px);height:100%}
+#hand .paper,#list .paper{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#hand .paper{font-size:clamp(7px,calc(2.5vw - .98px),11.75px)}
+#list .paper{font-size:clamp(8px,calc(3vw - 1.5px),10.85px)}
+.row .paper{font-size:7.9px;min-width:79px}
+#detail .paper{font-size:18px}
+.paper .rules,.paper .seal,.paper .banner{white-space:nowrap}
 #hand button:only-child{--tilt:0deg}
 #hand button:nth-child(2):last-child{--tilt:3deg}
 #hand button:nth-child(3):last-child{--tilt:3deg}
-@media(max-height:740px){#hand{height:139px}#hand .rules{font-size:10px}#hand .seal{font-size:8px}}
+@media(max-height:740px){#hand{height:139px}#hand .rules{font-size:min(1.16em,10px)}#hand .seal{font-size:8px}}
 </style><dialog id=popup></dialog>
 <main><header><strong>Velvet Ace</strong><button id=stage onclick="routeView()"></button><button id=sound onclick="toggle()">Audio uit</button><button onclick="help.showModal()">?</button></header>
 <div id=arena><section><div><span id=who></span> <span id=life></span><i><b id=bar></b></i></div></section>
@@ -212,7 +219,7 @@ figure.vipcard{border:3px double #b07319;box-shadow:inset 0 0 12px #ebb645;backg
 <nav><span id=guard></span><span id=intent></span></nav></div>
 <div id=info></div><div id=hand></div>
 <footer><div id=power></div><button id=use onclick="play()">Speel kaart</button><button onclick="endTurn()">Einde beurt</button></footer><aside id=stats onclick="guide(true)"></aside></main>
-<dialog id=hall></dialog><dialog id=help><h2>Velvet Ace · 1.5</h2><p><button onclick="guide(false)">32 kaarten</button><button onclick="guide(true)">Mijn deck</button></p>
+<dialog id=hall></dialog><dialog id=help><h2>Velvet Ace · 1.5.1</h2><p><button onclick="guide(false)">32 kaarten</button><button onclick="guide(true)">Mijn deck</button></p>
 <p><button onclick="routeView()">Route en vijanden</button></p>Elke speler heeft 30 gewone en 2 VIP-kaarten. De kleur en het embleem geven de speler aan. Speel dezelfde waarde voor +5 schade of hetzelfde symbool voor +3 schild ten opzichte van de vorige kaart in deze beurt. Na gevecht 2, 5 en 7 bezoek je de club. Win met 21 of draai drie dezelfde symbolen voor VIP-kaarten. Verlies met 21 verplicht je tot een extra duel. Tik op een doel, kies een kaart en tik op Speel kaart. Vanaf beurt 6 stijgt de aanval van elke vijand iedere beurt met 2. Schild vervalt na je beurt. In zaal II krijg je elke beurt 1 schild, vanaf III in oneven beurten ook +1 energie. De kroon in de finale herleeft één keer met 12 HP. Volg de gele lijnen naar de zaalbaas. Bekijk een locatie en kies Ga hierheen. Je verdient 18 fiches per gevecht en 38 voor een elite. Alleen elites garanderen een legendarische kaart bij de beloningen. Na een overwinning herstel je 2 HP, tot maximaal 40. Alleen in kisten na gevecht 3 en 6 kun je één kaart verbeteren of 9 HP herstellen. Bij verlies vervallen alle kaarten en upgrades van deze reeks. Je campagne wordt opgeslagen bij de start van elk gevecht.
 <p>Het pantser van vijanden vangt directe schade op. Gif en bloeding gaan erdoorheen. Tik bovenin op het gevechtsnummer voor de aanvalspatronen.</p>
 <p>Gif doet vóór de aanval schade en neemt daarna met 1 af. Bloeding doet twee beurten schade. Hitte ontploft bij 5 voor 12 schade. Bluf verlaagt de huidige aanval.</p>
@@ -559,7 +566,7 @@ function home(){
  if(busy)return
  playing=false;clock();phase='home'
  for(let m of document.querySelectorAll('dialog[open]'))m.close()
- hall.innerHTML='<div class="crest">'+portrait(1)+portrait(0)+portrait(2)+'</div><h1>Velvet Ace</h1><p>♠　 ROYALE　 •　 1.5　 ♠</p><div class="menu">'+(checkpoint?btn('Hervat · '+roman[checkpoint.chapter]+' / '+checkpoint.round,'resumeRun()'):'')+btn('Nieuwe campagne','pickMode(true)')+btn('Korte reeks · 8 gevechten','pickMode(false)')+'<div>'+btn('Speluitleg','tutorial()')+btn('Statistieken','numbers()')+'</div>'+btn('Instellingen','options()')+'</div><p>'+(canSave?'3 hoofdstukken　•　25 gevechten':'Lokale opslag niet beschikbaar')+'</p>'
+ hall.innerHTML='<div class="crest">'+portrait(1)+portrait(0)+portrait(2)+'</div><h1>Velvet Ace</h1><p>♠　 ROYALE　 •　 1.5.1　 ♠</p><div class="menu">'+(checkpoint?btn('Hervat · '+roman[checkpoint.chapter]+' / '+checkpoint.round,'resumeRun()'):'')+btn('Nieuwe campagne','pickMode(true)')+btn('Korte reeks · 8 gevechten','pickMode(false)')+'<div>'+btn('Speluitleg','tutorial()')+btn('Statistieken','numbers()')+'</div>'+btn('Instellingen','options()')+'</div><p>'+(canSave?'3 hoofdstukken　•　25 gevechten':'Lokale opslag niet beschikbaar')+'</p>'
  hall.showModal()
 }
 function pickMode(full){campaign=full;hall.close();lobby()}
@@ -722,7 +729,7 @@ function art(k,live=false,up=plus.has(k)){
  if(a.bonus)effects.push('+4 met schild')
  if(a.rage)effects.push('+12 bij ≤16 HP')
  if(a.hunt)effects.push('+7 bij bloeding')
- return '<div class="paper r'+ranks[k]+'"><div class="painting" style="background-image:url('+paint(k)+')"></div><div class="banner" style="font-size:'+Math.min(14,101/(names[k].length+(up?1:0)))+'cqw">'+names[k]+(up?'+':'')+'</div><div class="energy">'+costs[k]+'</div><div class="pip" style="color:'+('♥♦'.includes(suit(k))?'#a50d22':'#101622')+'">'+face(k)+suit(k)+'</div><div class="rules">'+effects.slice(0,3).join('<br>')+'</div><div class="seal">'+(bonus?bonus===5?'Paar +5':'Schild +3':(k>=30?'VIP ':marks[hero]+' ')+heroes[hero])+'</div></div>'
+ return '<div class="paper r'+ranks[k]+'"><div class="painting" style="background-image:url('+paint(k)+')"></div><div class="banner" style="font-size:'+Math.min(1.4,10.1/(names[k].length+(up?1:0)))+'em">'+names[k]+(up?'+':'')+'</div><div class="energy">'+costs[k]+'</div><div class="pip" style="color:'+('♥♦'.includes(suit(k))?'#a50d22':'#101622')+'">'+face(k)+suit(k)+'</div><div class="rules">'+effects.slice(0,3).join('<br>')+'</div><div class="seal">'+(bonus?bonus===5?'Paar +5':'Schild +3':(k>=30?'VIP ':marks[hero]+' ')+heroes[hero])+'</div></div>'
 }
 function combo(k){return last<0?0:face(k)===face(last)?5:suit(k)===suit(last)?3:0}
 function adjusted(k){let a=spec(k);if(a.d&&hero===3)a.d+=2;if(combo(k)===5)a.d=(a.d||0)+5;if(combo(k)===3)a.s=(a.s||0)+3;return a}
