@@ -128,7 +128,20 @@ i,i b{transform:none;box-shadow:none;border-radius:8px}#hand button,#list button
 #jin,#bee.foe,#mech.foe{width:min(28%,15dvh);bottom:23%}#mech.foe{left:69%}#bee.foe{left:37%}#bee.solo{left:61%;width:min(32%,17dvh);bottom:24%}
 #bee.solo.elite{width:min(36%,19dvh);left:59%}
 @media(max-height:760px){#jin,#bee.foe,#mech.foe,#bee.solo.elite{width:min(25%,13dvh);bottom:20%}}
-#bee.solo.fly,#bee.foe.fly{bottom:23%}</style>
+#bee.solo.fly,#bee.foe.fly{bottom:23%}
+.grid button{border-color:var(--deck);background:linear-gradient(0deg,color-mix(in srgb,var(--deck) 13%,transparent),transparent)}
+.grid b,.grid .focus,#who{color:var(--deck)}.grid .focus{font-size:11px;font-weight:650}
+#hand button,#list button,figure{background:var(--paper)}
+figure{background:linear-gradient(155deg,#ffffff80,transparent 58%),var(--paper);border-top:5px solid var(--deck);padding-bottom:8px}
+figure label{position:absolute;bottom:2px;left:50%;transform:translateX(-50%);white-space:nowrap;border-radius:20px;background:#102e2a;color:var(--deck);font:700 10px/16px system-ui;padding:0 6px;pointer-events:none}
+#hand figure,#list figure,.row figure{font-size:44px}
+.row figure{font-size:34px}.row sub{font-size:15px}
+#hand button,#list button{border-bottom:4px solid var(--deck)}
+#hand .chosen{outline-color:var(--deck)}
+#hand em,#list em{top:8px}
+#hand small{color:#523137}
+@media(max-height:740px){#hand figure{font-size:34px;padding-top:7px}#hand figure label{font-size:9px;line-height:13px}}
+</style>
 <main><header><strong>Velvet Ace</strong><button id=stage onclick="routeView()"></button><button id=sound onclick="toggle()">Audio uit</button><button onclick="help.showModal()">?</button></header>
 <div id=arena><section><div><span id=who></span> <span id=life></span><i><b id=bar></b></i></div></section>
 <div id=jin><div class=actor></div></div>
@@ -137,8 +150,8 @@ i,i b{transform:none;box-shadow:none;border-radius:8px}#hand button,#list button
 <nav><span id=guard></span><span id=intent></span></nav></div>
 <div id=info></div><div id=hand></div>
 <footer><div id=power></div><button id=use onclick="play()">Speel kaart</button><button onclick="endTurn()">Einde beurt</button></footer><aside id=stats onclick="guide(true)"></aside></main>
-<dialog id=hall></dialog><dialog id=help><h2>Velvet Ace · 1.1</h2><p><button onclick="guide(false)">30 kaarten</button><button onclick="guide(true)">Mijn deck</button></p>
-<p><button onclick="routeView()">Route en vijanden</button></p>Speel dezelfde waarde voor +5 schade of hetzelfde symbool voor +3 schild ten opzichte van de vorige kaart in deze beurt. Tik op een doel, kies een kaart en tik op Speel kaart. Schild vervalt na je beurt. Versla acht groepen. Volg de gele lijnen naar de Bank. Bekijk een locatie en kies Ga hierheen. Je verdient 18 fiches per gevecht en 38 voor een elite. Alleen elites garanderen een legendarische kaart bij de beloningen. Na een overwinning herstel je 4 HP, tot maximaal 40. Alleen in kisten na gevecht 3 en 6 kun je één kaart verbeteren of 14 HP herstellen. Bij verlies vervallen alle kaarten en upgrades van deze reeks. De pagina herladen start ook een nieuwe reeks.
+<dialog id=hall></dialog><dialog id=help><h2>Velvet Ace · 1.2</h2><p><button onclick="guide(false)">30 kaarten</button><button onclick="guide(true)">Mijn deck</button></p>
+<p><button onclick="routeView()">Route en vijanden</button></p>Elke speler heeft 30 eigen kaarten. De kleur en het embleem geven de speler aan. Speel dezelfde waarde voor +5 schade of hetzelfde symbool voor +3 schild ten opzichte van de vorige kaart in deze beurt. Tik op een doel, kies een kaart en tik op Speel kaart. Schild vervalt na je beurt. Versla acht groepen. Volg de gele lijnen naar de Bank. Bekijk een locatie en kies Ga hierheen. Je verdient 18 fiches per gevecht en 38 voor een elite. Alleen elites garanderen een legendarische kaart bij de beloningen. Na een overwinning herstel je 4 HP, tot maximaal 40. Alleen in kisten na gevecht 3 en 6 kun je één kaart verbeteren of 14 HP herstellen. Bij verlies vervallen alle kaarten en upgrades van deze reeks. De pagina herladen start ook een nieuwe reeks.
 <p>Het pantser van vijanden vangt directe schade op. Gif en bloeding gaan erdoorheen. Tik bovenin op het gevechtsnummer voor de aanvalspatronen.</p>
 <p>Gif doet vóór de aanval schade en neemt daarna met 1 af. Bloeding doet twee beurten schade. Hitte ontploft bij 5 voor 12 schade. Bluf verlaagt de huidige aanval.</p>
 <button onclick="help.close()">Terug</button><button onclick="lobby()">Opnieuw</button></dialog>
@@ -151,7 +164,46 @@ let hp,round,en,shield,energy,turn,pick,held,deck,pile,target,busy,audio,on=fals
 const units=[bee,mech],slow=matchMedia('(prefers-reduced-motion: reduce)').matches,delay=ms=>new Promise(r=>setTimeout(r,slow?10:ms))
 function toggle(){audio??=new AudioContext();audio.resume();on=!on;sound.textContent=on?'Audio aan':'Audio uit';tone(700,900)}
 function tone(f,g){if(!on)return;let a=audio.createOscillator(),v=audio.createGain(),t=audio.currentTime;a.type='triangle';a.connect(v);v.connect(audio.destination);a.frequency.value=f;a.frequency.exponentialRampToValueAtTime(g,t+.23);v.gain.value=.18;v.gain.exponentialRampToValueAtTime(.001,t+.28);a.start();a.stop(t+.3)}
-const names='Steek Dekking All-in Bluf Fooi Venijn Snijder Pas Vonk Dubbel Split Geluk Kluis Schijn Slang Dolk Stilte Inzet Troost Nacht Vuur Royal Jacht Slot Jackpot Time-out Flush Redding Wraak Fiche'.split(' ')
+const themes=['#69e7c7','#ffcf69','#ff98b4','#8acbff'],marks=['★','♛','♥','⚔'],styles=['Bluf en energie','Schild en tegenaanval','Gif en herstel','Bloeding en hitte']
+const collections=[
+`Grap:d6/9,bonus4,w1 Masker:s6/9,w2 Ramp:d12/18,e1 Leugen:d4/7,w6/8 Fooi:d2/4,w1
+Rook:p4/6,w2 Kaap:d5/8,e1 Knipoog:w9/12,s2 Lont:d4/6,h3,w2
+Duet:d9/13,w2,a1 Rondje:d2/3,w1,a1 Geluk:l4/6,e1 Illusie:s12/18,e1 Truc:w6/9,a1
+Venijn:p4/6,d3,w2 Fopper:d10/14,b3,e1 Stilte:d4/7,w8,a1 Inzet:s4/6,d4/7,w2
+Encore:l3/5,s4,e1 Mist:p4/6,w3,a1 Circus:h3/5,d6,w2,a1 Grollen:d16/22,h5,e1
+Streek:d7/11,w4,hunt7 Wissel:s9/14,w5,e1,a1 Jackpot:d32/44,e2 Pauze:w99,a1,s5/11,e1
+Finale:d19/26,a1,h5,e1 Applaus:l9/13,s3,e1 Chaos:d12/18,rage12,e1 Fiche:e1/2,s2`,
+`Scepter:d6/9,bonus4 Garde:s8/12 Vonnis:d13/19,s5 Bevel:d4/6,w4/6,s2 Tol:d2/4,s2
+Gracht:p4/6,s3 Lans:d5/8,b2,s2 Schild:w5/8,s6 Smid:d4/6,h3,s3
+Legioen:d9/13,s4,a1 Trom:d1/3,s2,a1 Zegen:l4/6,s4 Burcht:s18/25 Wet:w4/6,s4,a1
+Adder:p3/5,d4,s3 Bijl:d10/15,b4,s4 Orde:d5/8,w5,s4,a1 Vaandel:s5/8,d5/7
+Rust:l3/5,s7 Beleg:p4/7,s5,a1 Pek:h3/5,d6,s4,a1 Kroon:d16/22,h5,s6
+Wacht:d8/12,bonus4 Bastion:s15/20,w3,a1 Troon:d33/45,s10 Decreet:w99,a1,s9/16
+Invasie:d20/27,a1,h5,s7 Pantser:l8/12,s10 Eed:d14/19,rage12,s6 Reserve:e1/2,s3`,
+`Doorn:d6/9,bonus4,p1 Roos:s6/9,l1 Vloek:d11/16,p5 Kus:d4/6,w4,l1 Prik:d2/4,p1
+Gif:p6/8 Rank:d4/6,b3,l1 Sluier:w7/10,l2 Gloed:d5/7,h3,l1
+Tuin:d8/12,p3,a1 Pollen:p2/3,a1 Nectar:l6/9 Mantel:s13/19,l3 Charme:w4/7,p2,a1
+Cobra:p5/7,d3 Schaar:d9/14,b5,l2 Droom:p4/6,w6,a1 Bloei:s4/6,d4/7,l1
+Balsem:l5/7,s4 Storm:p6/9,a1 Lente:h3/5,d6,l2,a1 Passie:d16/21,h5,l4
+Bramen:d7/11,p2,hunt7 Hof:s10/15,w4,l3,a1 Hart:d30/42,l7 Hypnose:w99,a1,l4/7
+Distel:d18/25,a1,p7 Elixer:l12/17,s3 Wrok:d12/17,rage12,p4 Druppel:e1/2,l1`,
+`Degen:d6/9,bonus4,b1 Pareer:s6/9,d2 Uitval:d12/17,b3 Schijn:d5/8,w4 Tik:d3/5
+Brand:d3/5,h3/5 Snede:d4/6,b4/5 Duik:w6/9,s3,d2 Vonk:d5/7,h4
+Salvo:d8/12,b2,a1 Splinter:d1/3,h1,a1 Adem:l4/6,s2 Vest:s14/20,d3 Zand:w5/8,h2,d1,a1
+Punt:p3/5,d6 Dolk:d10/14,b6 Flits:d6/9,w5,h2,a1 Sprong:s3/5,d6/9
+Kamp:l3/5,s5,d2 Kerven:b4/6,d3,a1 Vuur:h4/5,d7,a1 Kometen:d19/25,h5
+Jacht:d9/13,hunt7 Linie:s10/15,w3,d4,a1 Duel:d34/46,b4 Ontwijk:w99,a1,d5/9
+Inferno:d23/30,a1,h5 Herpak:l8/12,s4,e1 Wraak:d15/21,rage12,h3 Sprint:e1/2,d1`
+].map(deck=>deck.split(/\s+/).map(item=>{
+ const [name,stats]=item.split(':')
+ return {name,make:u=>Object.fromEntries(stats.split(',').map(part=>{
+ const [,key,x,y]=part.match(/^([a-z]+)(\d+)(?:\/(\d+))?$/)
+ return [key==='a'?'all':key,Number(u&&y?y:x)]
+ })) }
+}))
+let names=collections[0].map(c=>c.name)
+function spec(k,u=+plus.has(k)){return collections[hero][k].make(u)}
+function theme(i){return '--deck:'+themes[i]+';--paper:color-mix(in srgb,'+themes[i]+' 38%,#fffaf1)'}
 const costs=[1,1,2,1,0,1,1,1,1,2,0,1,2,1,1,2,2,1,1,2,2,2,1,2,3,2,3,2,2,0]
 const ranks=[0,0,1,0,0,0,0,0,0,1,0,0,0,1,1,1,1,0,1,1,1,2,1,1,2,2,2,1,2,1]
 const colors=['#a2e3cd','#efaaa2','#f4c578'],rarity=['Gewoon','Zeldzaam','Legendarisch'],ids=names.map((_,i)=>i)
@@ -297,10 +349,10 @@ return `<svg viewBox="-4 0 108 136" stroke="${D}" stroke-width="2" stroke-lineca
 }
 function lobby(){
 if(busy)return
-help.close();result.close();hall.innerHTML='<div class="brand">♠</div><h1>Velvet Ace</h1><p>ACHT TAFELS　•　ÉÉN BANK</p><h3>Kies je speler</h3><div class="grid">'+heroes.map((h,i)=>'<button onclick="begin('+i+')">'+portrait(i)+'<b>'+h+'</b><small>'+perks[i]+'</small></button>').join('')+'</div><p>Zelfde waarde geeft +5 schade.<br>Zelfde symbool geeft +3 schild.<br>Combineer binnen één beurt.</p>';hall.showModal()
+help.close();result.close();hall.innerHTML='<div class="brand">♠</div><h1>Velvet Ace</h1><p>ACHT TAFELS　•　ÉÉN BANK</p><h3>Kies je speler · 30 eigen kaarten</h3><div class="grid">'+heroes.map((h,i)=>'<button style="'+theme(i)+'" onclick="begin('+i+')">'+portrait(i)+'<b>'+marks[i]+' '+h+'</b><small>'+perks[i]+'</small><small class=focus>'+styles[i]+'</small></button>').join('')+'</div><p>Zelfde waarde geeft +5 schade.<br>Zelfde symbool geeft +3 schild.<br>Combineer binnen één beurt.</p>';hall.showModal()
 }
 hall.oncancel=e=>e.preventDefault()
-function begin(i){hero=i;hall.close();who.textContent=heroes[i];jin.firstElementChild.innerHTML=portrait(i);resetRun()}
+function begin(i){hero=i;names=collections[i].map(c=>c.name);document.body.style.cssText=theme(i);hall.close();who.textContent=marks[i]+' '+heroes[i];jin.firstElementChild.innerHTML=portrait(i);resetRun()}
 function resetRun(){
 if(busy)return
 owned=[0,1,3,4,2,5,6,12];plus=new Set;hp=40
@@ -313,26 +365,15 @@ let id=e.id,p=foes[id][2]
 e.atk=p[(turn-1)%p.length]+(id===3?turn-1:id===10?3*Math.floor((turn-1)/3):[4,11].includes(id)&&e.hp<e.max/2?3:0)
 e.armor=id===2&&turn%2?4:id===1&&turn%3===0?3:id===9&&turn%3===0||id===11&&turn%4===1?5:0
 })}
-function spec(k,u=+plus.has(k)){
-let v=(a,b)=>u?b:a
-return [
-{d:v(6,9),bonus:4},{s:v(7,11)},{d:v(15,21)},{d:v(4,6),w:v(5,7)},{d:v(3,5)},
-{p:v(5,7)},{d:v(4,6),b:v(3,4)},{w:v(7,10),s:3},{d:5,h:v(3,5)},
-{d:v(10,14),all:1},{d:v(2,4),all:1},{l:v(5,8)},{s:v(16,22)},{w:v(4,7),all:1},
-{p:v(4,6),d:4},{d:v(11,15),b:5},{d:5,w:v(6,9),all:1},{s:v(4,6),d:v(5,8)},
-{l:v(3,5),s:6},{p:v(5,8),all:1},{h:v(3,5),d:7,all:1},{d:v(18,24),h:5},
-{d:v(8,12),hunt:7},{s:v(12,17),w:4,all:1},{d:v(37,48)},{w:99,all:1,s:v(6,14)},
-{d:v(22,29),all:1,h:5},{l:v(10,15),s:5},{d:v(14,20),rage:12},{e:v(1,2)}
-][k]}
 function desc(a){return (a.all?'Alle doelen · ':'')+Object.entries({d:'schade',s:'schild',w:'bluf',p:'gif',b:'bloeding',h:'hitte',l:'herstel',e:'energie'}).filter(([k])=>a[k]).map(([k,n])=>a[k]===99?'aanval uit':a[k]+' '+n).join(' · ')+(a.bonus?' (+4 met schild)':a.hunt?' (+7 bij bloeding)':a.rage?' (+12 bij ≤16 HP)':'')}
 function pip(k){return ({3:8,8:3,4:25,25:4,5:18,18:5,6:20,20:6})[k]??k}function face(k){return '789TJQKA'[pip(k)%8].replace('T','10')}
 function suit(k){return '♠♥♣♦'[Math.floor(pip(k)/8)%4]}
-function art(k){return '<figure style="color:'+('♥♦'.includes(suit(k))?'#b43243':'#143a35')+'"><sub>'+face(k)+'</sub>'+suit(k)+'</figure>'}
+function art(k){return '<figure style="color:'+('♥♦'.includes(suit(k))?'#b43243':'#143a35')+'"><sub>'+face(k)+'</sub>'+suit(k)+'<label>'+marks[hero]+' '+heroes[hero]+'</label></figure>'}
 function combo(k){return last<0?0:face(k)===face(last)?5:suit(k)===suit(last)?3:0}
 function adjusted(k){let a=spec(k);if(a.d&&hero===3)a.d+=2;if(combo(k)===5)a.d=(a.d||0)+5;if(combo(k)===3)a.s=(a.s||0)+3;return a}
 function nameOf(k){return names[k]+(plus.has(k)?'+':'')}
 function guide(mine){
-list.innerHTML=(mine?owned:ids).map(k=>'<button style="--a:'+colors[ranks[k]]+'" onclick="inspectCard('+k+')"><em>'+costs[k]+'</em>'+art(k)+nameOf(k)+'</button>').join('')
+list.innerHTML='<b style="grid-column:1/-1;color:var(--deck)">'+marks[hero]+' '+heroes[hero]+' · '+styles[hero]+'</b>'+(mine?owned:ids).map(k=>'<button style="--a:'+colors[ranks[k]]+'" onclick="inspectCard('+k+')"><em>'+costs[k]+'</em>'+art(k)+nameOf(k)+'</button>').join('')
 if(!book.open)book.showModal();book.scrollTop=0
 }
 function inspectCard(k){
@@ -347,7 +388,7 @@ return {name,max,hp:max,id,p:0,b:0,h:0,t:0,atk:0}})
 bee.classList.toggle('solo',!en[1].hp);plan()
 deck=n===1?[...owned]:shuffle([...owned]);held=deck.splice(0,4);pile=[]
 stage.textContent=n+'/8 ◆'
-draw(n===1?'Speel Dekking en daarna Steek.':en[0].id>=9?foes[en[0].id][3]:'Tik op '+n+'/8 voor de aanvalspatronen.')
+draw(n===1?'Speel '+names[1]+' en daarna '+names[0]+'.':en[0].id>=9?foes[en[0].id][3]:'Tik op '+n+'/8 voor de aanvalspatronen.')
 }
 function tick(e){return e.p+e.b}
 function aim(i){if(!busy&&en[i].hp){target=i;draw('Doel • '+en[i].name)}}
@@ -360,7 +401,7 @@ power.innerHTML=energy+'/3<small>ENERGIE</small>';stats.textContent='BEURT '+tur
 hand.innerHTML=held.map((k,i)=>'<button onclick="choose('+i+')" class="'+(pick===i?'chosen':'')+'" style="--a:'+colors[ranks[k]]+';opacity:'+(costs[k]>energy?.55:1)+'"><em>'+costs[k]+'</em>'+art(k)+nameOf(k)+'<small>'+(combo(k)?(combo(k)==5?'Paar +5':'Schild +3'):desc(spec(k)).replace('Alle doelen · ','').split(' · ')[0].split(' (')[0].replace('bluf','bluf').replace('aanval uit','Stilgelegd'))+'</small></button>').join('')
 let k=held[pick],a=k==null?null:adjusted(k)
 use.disabled=busy||!a||costs[k]>energy
-info.innerHTML=a?'<b>'+nameOf(k)+' → '+(a.all?'Iedereen':a.d||a.p||a.w?en[target].name:heroes[hero])+(use.disabled?' · Te weinig energie':'')+'</b>'+desc(a):'<b>'+msg+'</b>'+(busy?'':held.some(k=>costs[k]<=energy)?'Kies een kaart om het effect te bekijken.':'Tik op Einde beurt.')
+info.innerHTML=a?'<b>'+nameOf(k)+' → '+(a.all?'Iedereen':a.d||a.p||a.w||a.h||a.b?en[target].name:heroes[hero])+(use.disabled?' · Te weinig energie':'')+'</b>'+desc(a):'<b>'+msg+'</b>'+(busy?'':held.some(k=>costs[k]<=energy)?'Kies een kaart om het effect te bekijken.':'Tik op Einde beurt.')
 }
 function choose(i){if(!busy){pick=pick===i?-1:i;draw('Jouw beurt')}}
 function centerOf(el){return [el.offsetLeft+el.offsetWidth/2,el.offsetTop+el.offsetHeight/2]}
@@ -389,12 +430,12 @@ function retarget(){if(!en[target]?.hp)target=en.findIndex(e=>e.hp)}
 async function play(){
 if(use.disabled||busy||target<0)return
 busy=true;let k=held.splice(pick,1)[0],a=adjusted(k);last=k;pick=-1;energy-=costs[k];draw(nameOf(k))
-if(a.d||a.p||a.w){
+if(a.d||a.p||a.w||a.h||a.b){
 await Promise.all(en.map(async(e,i)=>{
 if(!e.hp||(!a.all&&i!==target))return
 let d=(a.d||0)+(shield&&a.bonus||0)+(e.b&&a.hunt||0)+(hp<=16&&a.rage||0)
 let blocked=Math.min(e.armor,d);e.armor-=blocked;d-=blocked;e.h+=a.h||0;if(e.h>=5){e.h-=5;d+=12}
-await attack(jin,units[i],k,Math.min(e.hp,d),d>=e.hp)
+await attack(jin,units[i],k===1?0:k,Math.min(e.hp,d),d>=e.hp)
 e.hp=Math.max(0,e.hp-d);e.p+=a.p||0;if(a.b){e.b+=a.b;e.t=2}
 e.atk=Math.max(0,e.atk-(a.w||0))
 }))
