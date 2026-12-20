@@ -1,0 +1,426 @@
+<!doctype html><html lang=nl><meta charset=utf-8><title>Velvet Ace</title>
+<meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name=apple-mobile-web-app-capable content=yes><meta name=apple-mobile-web-app-status-bar-style content=black-translucent><link rel=apple-touch-icon sizes=180x180 href="apple-touch-icon.png">
+<style>
+*{box-sizing:border-box;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#080913;color:white;font:15px system-ui;--y:#ffec48;--c:#52fff2;--p:#ff609e}
+main{max-width:510px;margin:auto;height:100dvh;padding:env(safe-area-inset-top) 0 max(10px,env(safe-area-inset-bottom));display:flex;flex-direction:column;background:linear-gradient(#080913,#1c1631,#0a0b18)}
+header,footer,section,nav{display:flex;align-items:center;justify-content:space-between;padding:0 14px;gap:8px}
+header{height:52px;font:700 12px monospace;color:#c1bcd6}strong{font:italic 1000 23px Arial;letter-spacing:-1px;color:var(--y)}
+button{cursor:pointer;background:#201f36;color:white;border:1px solid #494460;border-radius:9px;font:bold 15px system-ui;min-height:44px;padding:0 14px}button:active{scale:.96}
+#arena{position:relative;flex:1;min-height:226px;overflow:hidden}
+section{position:absolute;inset:9px 0 auto;font:bold 13px monospace}section div{width:44%;color:var(--c)}section div+div{text-align:right;color:var(--p)}i{display:block;background:#38304c;height:6px;margin-top:6px;transform:skew(-20deg)}i b{display:block;background:currentColor;height:100%;transition:width .25s;box-shadow:0 0 9px}
+nav{position:absolute;bottom:6px;width:100%;font:bold 14px system-ui}nav span{background:#090b1cef;padding:7px 10px;border-radius:6px;color:var(--c)}nav span+span{color:#ffa0c2}
+#info{height:66px;display:grid;place-content:center;text-align:center;padding:0 8px;font-size:14px;color:#ded9f3}#info b{color:var(--y)}
+#hand{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:0 10px;height:clamp(128px,20dvh,176px)}
+#hand button{padding:5px 0;position:relative;border-color:var(--a);background:radial-gradient(ellipse at 50% 34%,color-mix(in srgb,var(--a) 25%,#101021),#111024 72%);font-size:clamp(12px,3.4vw,16px);transition:transform .15s}
+#hand .chosen{transform:translateY(-6px);box-shadow:0 0 12px var(--a);outline:2px solid white}
+em{position:absolute;top:4px;left:4px;background:var(--y);color:#100e21;width:21px;border-radius:5px;font:bold 17px monospace}
+svg{display:block;margin:10px auto 6px;width:55%;color:var(--a);filter:drop-shadow(0 0 6px currentColor)}
+small{display:block;color:var(--a);margin-top:5px;font-size:12px}
+footer{padding-top:14px}footer button{flex:1;height:52px}#use{background:var(--y);color:#111126}#use:disabled{opacity:.42}#power{color:var(--y);font:bold 19px monospace;text-align:center}
+aside{text-align:center;font:12px monospace;color:#aca7c7;padding-top:10px}
+dialog{background:#151528;color:white;border:1px solid #665689;border-radius:18px;width:min(90%,375px);line-height:1.55;padding:22px}dialog::backdrop{background:#060517bb}h2{color:var(--y);margin:0}dialog button{margin-right:8px}
+u{position:absolute;top:-30px;width:1px;height:22px;background:#a4ecff66;animation:rain linear infinite}@keyframes rain{to{transform:translate(-50px,600px)}}
+output{position:absolute;top:46%;font:900 28px Arial;text-shadow:0 2px 6px black}
+@media(max-height:700px){#info{height:54px;font-size:13px}header{height:45px}footer{padding-top:8px}footer button{height:46px}}
+#arena{background-size:100% 100%}
+#jin,.foe{position:absolute;background:transparent;border:none;padding:0;bottom:28%;width:32%;left:4%}
+#jin{filter:drop-shadow(0 2px 6px #00efffaa)}
+.foe{left:66%;width:31%;max-width:31dvh;bottom:28%}
+#bee{left:39%;width:24%;bottom:46%}
+#bee.solo{left:64%;bottom:39%}
+.actor{display:block;width:100%;margin:0;animation:bob 2s infinite alternate ease-in-out;filter:drop-shadow(0 5px 3px #10071e)}
+#bee svg{animation-duration:1s;filter:drop-shadow(0 0 6px orange)}
+@keyframes bob{to{translate:0 -4px}}
+.foe span{display:block;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + 6px);background:#100f23ef;border:1px solid #aa829e;border-radius:6px;padding:4px;width:clamp(84px,23vw,110px);font:700 12px system-ui}
+.foe small{color:#ffa3c4;margin:0}
+.foe i{color:#ff458f;height:4px;margin:3px}
+.active span{border-color:var(--y);color:var(--y);box-shadow:0 0 9px #ffec4899}
+.active:after{content:'';position:absolute;inset:auto 0 -7px;height:12px;border:2px solid var(--y);border-radius:50%;box-shadow:0 0 10px var(--y);z-index:-1}
+.active{z-index:1}
+#hand button{padding:0 0 5px;overflow:hidden;background:#151125;display:flex;flex-direction:column;justify-content:space-between}
+figure{margin:0;width:100%;flex:1}
+#hand small{margin:1px 0;font-weight:700}
+em{box-shadow:0 1px 5px black}
+u,output,.particle{pointer-events:none;z-index:3;position:absolute}
+header button{padding:0 10px}
+#info{font-size:13px}
+@media(max-height:710px){.foe{width:26%;left:69%}#bee{bottom:39%}#jin{width:28%}.foe span{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.actor{animation:none}}
+strong{font-size:clamp(16px,4.7vw,22px);white-space:nowrap}header{gap:4px;padding:0 9px}#stage{font-size:11px}
+dialog{max-height:85dvh;padding:14px;overscroll-behavior:contain}
+dialog *{touch-action:pan-y}
+#list{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}
+#list button{margin:0;padding:0 0 4px;overflow:hidden;font-size:12px;border-color:var(--a)}
+#list figure{aspect-ratio:1}
+#detail figure,.row figure{width:80px;flex:none;aspect-ratio:1;border-radius:6px}
+.row{display:flex;align-items:center;text-align:left;width:100%;margin:8px 0;padding:5px;gap:9px;font-size:13px;border-color:var(--a)}
+.row span{flex:1}
+#detail{font-size:14px}
+#detail figure{width:100%}
+#hand button{font-size:clamp(11px,3.2vw,15px)}
+#hand small{font-size:11px}
+#info{line-height:1.25}
+#stats{cursor:pointer}
+#book nav{position:sticky;top:0;background:#151528;padding:4px;z-index:5}
+#book nav button{margin:0;padding:0 9px}
+#list button em{font-size:13px}
+#list button{position:relative}
+.foe span{line-height:1.15}
+#hand figure{max-height:calc(24vw + 8px)}
+.sprite{width:100%}
+#bee{bottom:30%}#bee.fly{bottom:42%}#bee.solo{width:34%;left:62%;bottom:28%}#bee.solo.fly{bottom:37%;width:26%}
+#bee.elite{width:39%;left:57%}
+.foe.elite span{border:2px solid gold}
+.foe span{width:clamp(89px,25vw,113px);font-size:11px}
+.foe small{font-size:11px}
+#stage{background:none;color:var(--y);padding:0 6px;border:0;min-width:40px;font:bold 13px monospace}
+#road .row{padding:9px}
+#road .sprite{width:54px}
+#road .here{border-color:gold;background:#352947}
+#result .loot{display:block;margin:20px auto;width:128px;filter:drop-shadow(0 0 15px #fdac34aa)}
+#result p{margin:10px 0}
+#result button{margin-bottom:5px}
+@media(max-height:710px){#bee.elite{width:32%;left:62%}#bee.fly{bottom:34%}.foe span{padding:2px}}
+#road{margin:auto;padding:0;width:min(100%,510px);height:100dvh;max-height:100dvh;max-width:100%;border:0;border-radius:0;background:#0b0c1a;overflow:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+#road[open]{display:flex;flex-direction:column}
+#road header{height:60px;flex:none;color:white;gap:8px;justify-content:space-around}
+#road header button{font-size:13px}
+#scrollmap{overflow-y:auto;flex:1;min-height:0}
+#city{position:relative;height:max(904px,100%);background:#103631}
+#city svg{width:100%;height:100%;margin:0;filter:none;pointer-events:none}
+#city button{position:absolute;transform:translate(-50%,-50%);padding:4px;width:29%;font:bold 12px system-ui;border-radius:12px;background:#0e1028ee;color:var(--ink);border:1px solid currentColor;box-shadow:0 3px 8px #030211}
+#city button:active{scale:1}
+#city .available{border:2px solid #fff252;box-shadow:0 0 15px #ffec48aa;color:#fff482;background:#282234}
+#city .past{opacity:.52}
+#city .passed{color:#62ffdb}
+#city .selected{background:#ffed60;color:#080816;box-shadow:0 0 18px #ffce37}
+#city small{color:inherit;font:700 10px monospace;margin:0;letter-spacing:1px}
+#dock{padding:10px 14px 14px;background:linear-gradient(130deg,#23213b,#0d0f21);font-size:13px;min-height:110px;border-top:1px solid #60538a}
+#dock b{color:var(--y);font-size:16px}
+#dock div{display:flex;gap:7px;margin-top:8px}
+#dock button{flex:1;font-size:13px}
+#dock .go,#result .go{background:#ffed55;color:#141120}
+#result button:disabled{opacity:.45}
+#result .row{font-size:12px}
+#result .row b{color:var(--y)}
+body,main,dialog,#road,#dock,#book nav{background:#091e1d;color:#fff4db;--y:#efc480;--c:#97dfc2;--p:#fa988e}
+dialog,button,#city button{border-color:#42635a;background:#102e2a}button{background:#193e37}strong,h1,h2{font: bold 24px Georgia;color:var(--y);letter-spacing:-1px}
+#hall{width:min(100%,510px);height:100dvh;max-height:100dvh;max-width:100%;border:0;border-radius:0;text-align:center;padding:max(15px,env(safe-area-inset-top)) 6% 20px;background:radial-gradient(ellipse at top,#205548,#071c1b 80%)}
+#hall[open]{display:flex;flex-direction:column;justify-content:safe center}
+.brand{font:52px Georgia;color:#efc480}h1{font-size:48px;margin:0}#hall p{font-size:13px;color:#c5dcd0}#hall p:first-of-type{font-size:10px;letter-spacing:3px;color:#efc480}h3{font-weight:500;margin:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid button{margin:0;padding:12px 3px;background:#ffffff08;border-radius:16px;border-color:#eac08266}.grid b{font: bold 21px Georgia}.grid small{color:#c8dfd3;font-weight:400}.grid svg,.actor svg,#bee svg{width:100%;height:100%;margin:auto;filter:drop-shadow(0 5px 5px #0004)}.grid svg{height:min(14dvh,123px);margin-bottom:6px}
+#arena{background:radial-gradient(ellipse,#226450,#0d3933);border:1px solid #caac7055;border-radius:22px;margin:6px}
+#arena:before{content:'♠';position:absolute;inset:5px;border:1px solid #ffe6af33;border-radius:18px;display:grid;place-items:center;font:120px Georgia;color:#ffffff0b}
+#jin,#bee.foe,#mech.foe{width:min(26%,14dvh);bottom:24%;left:4%;filter:none}
+#bee.foe{left:39%}#mech.foe{left:70%}#bee.solo{left:63%;width:min(29%,16dvh)}
+.foe span,nav span{background:#091e1d;border-color:#48675b}.active:after{display:none}.active span{box-shadow:none;border-color:var(--y)}.active .actor{outline:2px solid var(--y);outline-offset:3px;border-radius:12px}
+i,i b{transform:none;box-shadow:none;border-radius:8px}#hand button,#list button,figure{background:#fff6e3;color:#153a34;align-items:center;border:0}figure{position:relative;display:grid;place-items:center;font:54px Georgia}sub{position:absolute;right:6px;top:3px;font:bold 20px Georgia}#hand .chosen{outline:3px solid var(--y);box-shadow:none;transform:translateY(-8px)}#hand small{color:#8f4338}em{background:#164f43;color:white;box-shadow:none;z-index:1;border-radius:50%;line-height:21px}
+#info,aside{color:#c2d6d1}#stats{padding:12px 0;font:11px system-ui}footer button{padding:0 6px}#use,#dock .go,#result .go,#city .selected{background:var(--y)}
+@media(max-height:730px){#jin,#bee.foe,#mech.foe{width:20%;bottom:21%}.grid svg{height:11dvh}.brand{display:none}#hand{height:126px}}
+</style>
+<main><header><strong>Velvet Ace</strong><button id=stage onclick="routeView()"></button><button id=sound onclick="toggle()">Audio uit</button><button onclick="help.showModal()">?</button></header>
+<div id=arena><section><div><span id=who></span> <span id=life></span><i><b id=bar></b></i></div></section>
+<div id=jin><div class=actor></div></div>
+<button class=foe id=bee onclick="aim(0)"><span></span><div class="actor sprite"></div></button>
+<button class=foe id=mech onclick="aim(1)"><span></span><div class="actor sprite"></div></button>
+<nav><span id=guard></span><span id=intent></span></nav></div>
+<div id=info></div><div id=hand></div>
+<footer><div id=power></div><button id=use onclick="play()">Speel kaart</button><button onclick="endTurn()">Einde beurt</button></footer><aside id=stats onclick="guide(true)"></aside></main>
+<dialog id=hall></dialog><dialog id=help><h2>Velvet Ace · 1.0</h2><p><button onclick="guide(false)">30 kaarten</button><button onclick="guide(true)">Mijn deck</button></p>
+<p><button onclick="routeView()">Route en vijanden</button></p>Speel dezelfde waarde voor +5 schade of hetzelfde symbool voor +3 schild ten opzichte van de vorige kaart in deze beurt. Tik op een doel, kies een kaart en tik op Speel kaart. Schild vervalt na je beurt. Versla acht groepen. Volg de gele lijnen naar de Bank. Bekijk een locatie en kies Ga hierheen. Je verdient 18 fiches per gevecht en 38 voor een elite. Alleen elites garanderen een legendarische kaart bij de beloningen. Na een overwinning herstel je 4 HP, tot maximaal 40. Alleen in kisten na gevecht 3 en 6 kun je één kaart verbeteren of 14 HP herstellen. Bij verlies vervallen alle kaarten en upgrades van deze reeks. De pagina herladen start ook een nieuwe reeks.
+<p>Het pantser van vijanden vangt directe schade op. Gif en bloeding gaan erdoorheen. Tik bovenin op het gevechtsnummer voor de aanvalspatronen.</p>
+<p>Gif doet vóór de aanval schade en neemt daarna met 1 af. Bloeding doet twee beurten schade. Hitte ontploft bij 5 voor 12 schade. Bluf verlaagt de huidige aanval.</p>
+<button onclick="help.close()">Terug</button><button onclick="lobby()">Opnieuw</button></dialog>
+<dialog id=book><nav><button onclick="guide(false)">Alle 30</button><button onclick="guide(true)">Deck</button><button onclick="book.close()">Sluit</button></nav><div id=list></div></dialog>
+<dialog id=detail></dialog><dialog id=result></dialog><dialog id=road></dialog>
+<script>
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+let hp,round,en,shield,energy,turn,pick,held,deck,pile,target,busy,audio,on=false
+const units=[bee,mech],slow=matchMedia('(prefers-reduced-motion: reduce)').matches,delay=ms=>new Promise(r=>setTimeout(r,slow?10:ms))
+function toggle(){audio??=new AudioContext();audio.resume();on=!on;sound.textContent=on?'Audio aan':'Audio uit';tone(700,900)}
+function tone(f,g){if(!on)return;let a=audio.createOscillator(),v=audio.createGain(),t=audio.currentTime;a.type='triangle';a.connect(v);v.connect(audio.destination);a.frequency.value=f;a.frequency.exponentialRampToValueAtTime(g,t+.23);v.gain.value=.18;v.gain.exponentialRampToValueAtTime(.001,t+.28);a.start();a.stop(t+.3)}
+const names='Steek Dekking All-in Bluf Fooi Venijn Snijder Pas Vonk Dubbel Split Geluk Kluis Schijn Slang Dolk Stilte Inzet Troost Nacht Vuur Royal Jacht Slot Jackpot Time-out Flush Redding Wraak Fiche'.split(' ')
+const costs=[1,1,2,1,0,1,1,1,1,2,0,1,2,1,1,2,2,1,1,2,2,2,1,2,3,2,3,2,2,0]
+const ranks=[0,0,1,0,0,0,0,0,0,1,0,0,0,1,1,1,1,0,1,1,1,2,1,1,2,2,2,1,2,1]
+const colors=['#a2e3cd','#efaaa2','#f4c578'],rarity=['Gewoon','Zeldzaam','Legendarisch'],ids=names.map((_,i)=>i)
+let owned,plus,offers
+const foes=[
+['Dief',10,[4,6,3],'Zwakke openingsaanval.'],
+['Dealer',22,[5,8,2],'Krijgt in de derde beurt 3 pantser.'],
+['Portier',21,[3,6,4],'Begint elke oneven beurt met 4 pantser.'],
+['Valsspeler',16,[2,3,4],'Aanval groeit elke beurt met 1.'],
+['Scherper',19,[7,2,8],'Doet 3 extra schade onder de helft van zijn HP.'],
+['Barman',14,[2,3,2],'Herstelt na elke even beurt 4 HP bij een levende bondgenoot of zichzelf.'],
+['Stoker',25,[3,5,9],'Elke derde beurt een zware aanval.'],
+['Teller',17,[2,6,4],'Verlaagt je energie in beurt 3, 6, 9… met 1.'],
+['Schutter',18,[0,12,3],'Richt eerst en schiet daarna.'],
+['Baron',48,[7,11,5],'Elite · 5 pantser bij elke derde beurt.'],
+['Graaf',58,[6,9,13],'Elite · Aanval groeit elke drie beurten met 3.'],
+['Bank',79,[8,11,15,5],'Eindbaas · 5 pantser in beurt 1, 5, 9… en +3 aanval onder 40 HP.']]
+let route,phase
+const position=id=>id%3*50+'% '+Math.floor(id/3)*100/3+'%'
+let bonus=0,pathRows,step,trail,credits,elite,stock,events,paid,tonic
+const stops={shop:['MARKT','Fichebalie','#61efff','Koop kaarten en een herstelkit met je fiches.'],rest:['RUST','VIP-lounge','#70ffd5','Herstel tot 12 HP of begin het volgende gevecht met 8 schild.'],event:['?','Mysterie','#dc96ff','Een onbekende ontmoeting. Je kunt altijd weglopen.']}
+function buildMap(){
+bonus=0;credits=20;trail=[0];step=0;events=shuffle([0,1,2]);elite=false
+let [a,b,c]=shuffle([1,2,4]),[d,e,f]=shuffle([6,7,8])
+let shops=()=>shuffle(['shop','event','rest'])
+pathRows=[[[0]],['shop','event','rest'],[[3,a],[0,b]],[[5,b],[3,c]],[[9],[4,2]],shops(),[[e,c],[d,b]],[[f,d],[8,3]],[[5,6],[10]],shops(),[[11]]]
+}
+function linked(r,i,j){
+let a=pathRows[r].length,b=pathRows[r+1].length
+return a===1||b===1||(a===b?(i===j||i===(r%2)):a===3?i===1||i===2*j:j===1||j===2*i)
+}
+function available(r,j){return phase==='map'&&r===step+1&&linked(step,trail[step],j)}
+function meta(x){
+if(typeof x==='string')return stops[x]
+let kind=x[0]===11?'EINDBAAS':x[0]>=9?'ELITE':'GEVECHT'
+return [kind,x.map(id=>foes[id][0]).join(' + '),x[0]>=9?'#ff9678':'#ff9aca',x.map(id=>foes[id][0]+' · '+foes[id][1]+' HP · '+foes[id][2].join('/')+' — '+foes[id][3]).join('<br>')]
+}
+function routeView(){
+if(busy)return
+let choosing=phase==='map'
+road.innerHTML='<header><strong>Salon ♠</strong><span>'+hp+'/40 HP</span><span style="color:gold">'+credits+' ♢</span><button onclick="guide(true)">Deck</button></header><div id=scrollmap><div id=city></div></div><div id=dock></div>'
+let x=(r,j)=>(j+.5)*100/pathRows[r].length,y=r=>95-r*9,lines='',nodes=''
+pathRows.forEach((row,r)=>row.forEach((v,j)=>{
+let [kind,label,color]=meta(v),done=trail[r]===j,open=available(r,j)
+if(r)pathRows[r-1].forEach((_,i)=>{
+if(!linked(r-1,i,j))return
+let from=trail[r-1]===i,lit=from&&(open||done)
+lines+='<line x1="'+x(r-1,i)+'%" y1="'+y(r-1)+'%" x2="'+x(r,j)+'%" y2="'+y(r)+'%" stroke="'+(lit?(open?'#ffef49':'#6efdec'):'#b8b1d1')+'" stroke-opacity="'+(lit?1:.6)+'" stroke-width="'+(lit?3:2)+'" stroke-dasharray="'+(lit?'none':'5 5')+'"/>'
+})
+nodes+='<button id="p'+r+'_'+j+'" class="'+(open?'available':done?'passed':r<=step?'past':'')+'" style="left:'+x(r,j)+'%;top:'+y(r)+'%;--ink:'+color+'" onclick="preview('+r+','+j+')"><small>'+(done?(r===step?'● HIER':'✓'):kind)+([3,7].includes(r)?' + KIST':'')+'</small>'+label+'</button>'
+}))
+city.innerHTML='<svg>'+lines+'</svg>'+nodes
+if(!road.open)road.showModal()
+scrollmap.scrollTop=city.offsetHeight*y(step)/100-scrollmap.clientHeight*.78
+if(choosing)dock.innerHTML='<b>Kies je volgende halte'+(bonus?' · +8 schild':'')+'</b><br>Tik op een gele locatie om je route te bekijken.<div><button onclick="guide(false)">Kaartengids</button><button onclick="routeView()">Naar mijn positie</button></div>'
+else preview(step,trail[step])
+}
+road.oncancel=e=>{if(phase==='map')e.preventDefault()}
+function preview(r,j){
+let [kind,label,color,desc]=meta(pathRows[r][j]),ok=available(r,j)
+road.querySelector('.selected')?.classList.remove('selected')
+if(ok)document.getElementById('p'+r+'_'+j).classList.add('selected')
+dock.innerHTML='<b>'+label+'</b> · '+kind+'<br>'+desc+'<div>'+(phase==='map'?'<button onclick="routeView()">Overzicht</button>':'<button onclick="road.close()">Terug naar spel</button>')+(ok?'<button class=go onclick="travel('+r+','+j+')">Ga hierheen</button>':'')+'</div>'
+}
+function toMap(){result.close();phase='map';routeView()}
+function travel(r,j){
+if(!available(r,j))return
+step=r;trail.push(j);road.close();let v=pathRows[r][j]
+if(Array.isArray(v)){elite=v[0]===9||v[0]===10;route[round]=v;start(round+1);return}
+phase=v;result.showModal()
+if(v==='shop'){stock=shuffle(ids.filter(k=>!owned.includes(k)&&ranks[k]<2)).slice(0,3);if(stock.every(k=>price(k)>credits)){let cheap=ids.find(i=>!ranks[i]&&!owned.includes(i));if(cheap!=null)stock[0]=cheap}tonic=true;shopView()}
+if(v==='rest'){let n=Math.min(12,40-hp);panel('VIP-lounge','Even weg van de tafel. Kies één voordeel. Je hebt '+hp+'/40 HP.','<button onclick="restAt(false)" '+(n?'':'disabled')+'>Herstel '+n+' HP</button><button onclick="restAt(true)">Start met 8 schild</button>')}
+if(v==='event')mystery()
+}
+function restAt(armor){
+if(phase!=='rest')return
+if(armor)bonus=8;else hp=Math.min(40,hp+12)
+toMap()
+}
+function panel(title,body,actions=''){
+result.innerHTML='<h2>'+title+'</h2><p>'+body+'</p>'+actions+'<p><button class=go onclick="toMap()">Verder op de kaart</button></p>';result.scrollTop=0
+}
+function price(k){return ranks[k]?44:28}
+function shopView(){
+panel('Fichebalie',credits+' fiches · '+hp+'/40 HP',stock.map(k=>row(k,'buy').replace('<button','<button '+(credits<price(k)?'disabled':'')).replace('<span>','<span><b>'+price(k)+' ♢</b> · ')).join('')+(tonic?'<button onclick="buy(-1)" '+(credits<18||hp===40?'disabled':'')+'>Kit · +8 HP · 18 ♢</button>':'')+'<button onclick="guide(true)">Deck</button>')
+}
+function buy(k){
+let kit=k===-1,p=kit?18:price(k)
+if(phase!=='shop'||credits<p||(kit?!tonic||hp===40:!stock.includes(k)))return
+credits-=p;if(kit){hp=Math.min(40,hp+8);tonic=false}else{owned.push(k);stock=stock.filter(i=>i!==k)}shopView()
+}
+function mystery(){
+paid=events.pop()
+let [title,desc,action,lock]=[
+['De weddenschap','Een gokker biedt een deal aan. Geef 4 HP voor 45 fiches.','Accepteer',hp<=4],
+['Champagnebar','De barman schenkt zijn specialiteit. Herstel tot 16 HP voor 12 fiches.','Betaal 12 ♢',credits<12||hp===40],
+['Geheime tafel','Een gesloten kaart kost 3 HP. Je krijgt een willekeurige zeldzame of legendarische kaart.','Pak kaart',hp<=3]
+][paid]
+panel(title,desc+'<br>'+hp+' HP · '+credits+' ♢','<button onclick="deal()" '+(lock?'disabled':'')+'>'+action+'</button>')
+}
+function deal(){
+if(phase!=='event')return
+let msg
+if(paid===0){hp-=4;credits+=45;msg='Je ontvangt 45 fiches.'}
+if(paid===1){hp=Math.min(40,hp+16);credits-=12;msg='Behandeling voltooid.'}
+if(paid===2){let k=shuffle(ids.filter(i=>ranks[i]&&!owned.includes(i)))[0];hp-=3;owned.push(k);msg=nameOf(k)+' toegevoegd. '+desc(spec(k))}
+phase='deal';panel('Transactie voltooid',msg+'<br>'+hp+' HP · '+credits+' ♢')
+}
+const heroes=['Joker','Koning','Vrouw','Boer'],perks=['+1 energie in beurt één','Start met 6 schild','Herstel 1 HP vanaf beurt 2','+2 per directe aanval']
+let hero=0,last=-1
+function portrait(i){
+let red=['#286f65','#972f42','#ba4553','#265478','#834030','#57365b'][i%6],gold='#edbf72',ink='#112829',hat=i===0?'M14 43Q3 0 34 22Q43 -6 57 19Q90 2 86 43L68 29L62 40H34L29 29Z':i===1||i===2||i>=13?'M24 39L17 12L37 25L50 5L63 25L83 12L76 39Z':'M15 38L29 31L28 11L72 11L73 31L86 38Z'
+return `<svg viewBox="0 0 100 120"><rect x="2" y="2" width="96" height="116" rx="11" fill="${i<4?'#fff1d2':ink}" stroke="${gold}" stroke-width="2"/><circle cx="50" cy="58" r="44" fill="${red}"/><path fill="${ink}" d="M19 80L28 32H72L81 80Z"/><path fill="${gold}" d="M8 106Q50 44 92 106Z"/><path fill="${red}" d="M10 109L29 78L50 97L71 78L90 109Z"/><path fill="#ffe2ac" d="M30 37H70L66 66L50 81L34 66Z"/><path fill="${ink}" d="M30 44L47 50V55L33 52ZM70 44L53 50V55L67 52ZM43 65L57 63L50 69Z"/><path fill="${gold}" stroke="${ink}" stroke-width="2" d="${hat}"/><path fill="${red}" d="M50 19L56 27L50 35L44 27Z"/><text x="50" y="106" text-anchor="middle" fill="#fff3cf" font-size="21">${'★♠♥♣23456789JQKA'[i]}</text></svg>`
+}
+function lobby(){
+if(busy)return
+help.close();result.close();hall.innerHTML='<div class="brand">♠</div><h1>Velvet Ace</h1><p>ACHT TAFELS　•　ÉÉN BANK</p><h3>Kies je speler</h3><div class="grid">'+heroes.map((h,i)=>'<button onclick="begin('+i+')">'+portrait(i)+'<b>'+h+'</b><small>'+perks[i]+'</small></button>').join('')+'</div><p>Zelfde waarde geeft +5 schade.<br>Zelfde symbool geeft +3 schild.<br>Combineer binnen één beurt.</p>';hall.showModal()
+}
+hall.oncancel=e=>e.preventDefault()
+function begin(i){hero=i;hall.close();who.textContent=heroes[i];jin.firstElementChild.innerHTML=portrait(i);resetRun()}
+function resetRun(){
+if(busy)return
+owned=[0,1,3,4,2,5,6,12];plus=new Set;hp=40
+buildMap();route=[[0]];start(1)}
+function plan(){last=-1;if(hero===2&&turn>1)hp=Math.min(40,hp+1);
+energy=en.some(e=>e.hp&&e.id===7)&&turn%3===0?2:hero===0&&turn===1?4:3
+en.forEach(e=>{
+if(!e.hp)return
+let id=e.id,p=foes[id][2]
+e.atk=p[(turn-1)%p.length]+(id===3?turn-1:id===10?3*Math.floor((turn-1)/3):[4,11].includes(id)&&e.hp<e.max/2?3:0)
+e.armor=id===2&&turn%2?4:id===1&&turn%3===0?3:id===9&&turn%3===0||id===11&&turn%4===1?5:0
+})}
+function spec(k,u=+plus.has(k)){
+let v=(a,b)=>u?b:a
+return [
+{d:v(6,9),bonus:4},{s:v(7,11)},{d:v(15,21)},{d:v(4,6),w:v(5,7)},{d:v(3,5)},
+{p:v(5,7)},{d:v(4,6),b:v(3,4)},{w:v(7,10),s:3},{d:5,h:v(3,5)},
+{d:v(10,14),all:1},{d:v(2,4),all:1},{l:v(5,8)},{s:v(16,22)},{w:v(4,7),all:1},
+{p:v(4,6),d:4},{d:v(11,15),b:5},{d:5,w:v(6,9),all:1},{s:v(4,6),d:v(5,8)},
+{l:v(3,5),s:6},{p:v(5,8),all:1},{h:v(3,5),d:7,all:1},{d:v(18,24),h:5},
+{d:v(8,12),hunt:7},{s:v(12,17),w:4,all:1},{d:v(37,48)},{w:99,all:1,s:v(6,14)},
+{d:v(22,29),all:1,h:5},{l:v(10,15),s:5},{d:v(14,20),rage:12},{e:v(1,2)}
+][k]}
+function desc(a){return (a.all?'Alle doelen · ':'')+Object.entries({d:'schade',s:'schild',w:'bluf',p:'gif',b:'bloeding',h:'hitte',l:'herstel',e:'energie'}).filter(([k])=>a[k]).map(([k,n])=>a[k]===99?'aanval uit':a[k]+' '+n).join(' · ')+(a.bonus?' (+4 met schild)':a.hunt?' (+7 bij bloeding)':a.rage?' (+12 bij ≤16 HP)':'')}
+function pip(k){return ({3:8,8:3,4:25,25:4,5:18,18:5,6:20,20:6})[k]??k}function face(k){return '789TJQKA'[pip(k)%8].replace('T','10')}
+function suit(k){return '♠♥♣♦'[Math.floor(pip(k)/8)%4]}
+function art(k){return '<figure style="color:'+('♥♦'.includes(suit(k))?'#b43243':'#143a35')+'"><sub>'+face(k)+'</sub>'+suit(k)+'</figure>'}
+function combo(k){return last<0?0:face(k)===face(last)?5:suit(k)===suit(last)?3:0}
+function adjusted(k){let a=spec(k);if(a.d&&hero===3)a.d+=2;if(combo(k)===5)a.d=(a.d||0)+5;if(combo(k)===3)a.s=(a.s||0)+3;return a}
+function nameOf(k){return names[k]+(plus.has(k)?'+':'')}
+function guide(mine){
+list.innerHTML=(mine?owned:ids).map(k=>'<button style="--a:'+colors[ranks[k]]+'" onclick="inspectCard('+k+')"><em>'+costs[k]+'</em>'+art(k)+nameOf(k)+'</button>').join('')
+if(!book.open)book.showModal();book.scrollTop=0
+}
+function inspectCard(k){
+detail.innerHTML=art(k)+'<h2>'+nameOf(k)+'</h2>'+rarity[ranks[k]]+' · '+costs[k]+' energie'+(owned.includes(k)?' · In deck':'')+'<p>Basis — '+desc(spec(k,0))+'</p><p>Upgrade — '+desc(spec(k,1))+'</p><button onclick="detail.close()">Terug</button>'
+detail.showModal()
+}
+function start(n){
+help.close();result.close();round=n;phase="combat";shield=(hero===1?6:0)+bonus;bonus=0;energy=3;turn=1;pick=-1;target=0;busy=false
+en=[0,1].map(i=>{let id=route[n-1][i], [name,max]=foes[id]||['',0],b=units[i]
+b.lastElementChild.innerHTML=portrait(4+(id||0));b.lastElementChild.style.setProperty('--pos',position(id??0));b.classList.toggle('fly',[0,5].includes(id));b.classList.toggle('elite',id>=9)
+return {name,max,hp:max,id,p:0,b:0,h:0,t:0,atk:0}})
+bee.classList.toggle('solo',!en[1].hp);plan()
+deck=n===1?[...owned]:shuffle([...owned]);held=deck.splice(0,4);pile=[]
+stage.textContent=n+'/8 ◆'
+draw(n===1?'Speel Dekking en daarna Steek.':en[0].id>=9?foes[en[0].id][3]:'Tik op '+n+'/8 voor de aanvalspatronen.')
+}
+function tick(e){return e.p+e.b}
+function aim(i){if(!busy&&en[i].hp){target=i;draw('Doel • '+en[i].name)}}
+function draw(msg){
+life.textContent=hp+'/40';bar.style.width=hp/40*100+'%'
+let hit=0
+en.forEach((e,i)=>{let b=units[i];b.hidden=!e.hp;b.classList.toggle('active',i===target);if(e.hp){hit+=tick(e)>=e.hp?0:e.atk;b.firstElementChild.innerHTML=e.name+' · '+e.hp+' HP<i><b style="width:'+100*e.hp/e.max+'%"></b></i><small>Aanval '+e.atk+'</small>'+[e.armor?'Pantser '+e.armor:'',e.id===5&&turn%2===0?'Herstel 4':'',e.id===7&&turn%3===2?'Drain 1':'',e.p?'Gif '+e.p:'',e.b?'Bloed '+e.b:'',e.h?'Hitte '+e.h:''].filter(Boolean).join(' ')}})
+guard.textContent='Schild '+shield;intent.textContent='Aanval '+hit+' → −'+Math.max(0,hit-shield)+' LP'
+power.innerHTML=energy+'/3<small>ENERGIE</small>';stats.textContent='BEURT '+turn+(last<0?'':' • '+face(last)+suit(last))+'   •   TREKKEN '+deck.length+'   /   AFGELEGD '+pile.length
+hand.innerHTML=held.map((k,i)=>'<button onclick="choose('+i+')" class="'+(pick===i?'chosen':'')+'" style="--a:'+colors[ranks[k]]+';opacity:'+(costs[k]>energy?.55:1)+'"><em>'+costs[k]+'</em>'+art(k)+nameOf(k)+'<small>'+(combo(k)?(combo(k)==5?'Paar +5':'Schild +3'):desc(spec(k)).replace('Alle doelen · ','').split(' · ')[0].split(' (')[0].replace('bluf','bluf').replace('aanval uit','Stilgelegd'))+'</small></button>').join('')
+let k=held[pick],a=k==null?null:adjusted(k)
+use.disabled=busy||!a||costs[k]>energy
+info.innerHTML=a?'<b>'+nameOf(k)+' → '+(a.all?'Iedereen':a.d||a.p||a.w?en[target].name:heroes[hero])+(use.disabled?' · Te weinig energie':'')+'</b>'+desc(a):'<b>'+msg+'</b>'+(busy?'':held.some(k=>costs[k]<=energy)?'Kies een kaart om het effect te bekijken.':'Tik op Einde beurt.')
+}
+function choose(i){if(!busy){pick=pick===i?-1:i;draw('Jouw beurt')}}
+function centerOf(el){return [el.offsetLeft+el.offsetWidth/2,el.offsetTop+el.offsetHeight/2]}
+function effect(x,y,css,frames,duration,label=''){
+let o=document.createElement('div');o.className='particle';o.style.cssText='left:'+x+'px;top:'+y+'px;'+css;o.textContent=label;arena.append(o);o.animate(frames,duration).onfinish=()=>o.remove()
+}
+async function attack(from,to,k,amount,kill){
+const [x,y]=centerOf(from),[a,b]=centerOf(to),c=k<0?'#ff3883':colors[ranks[k]],d=Math.hypot(a-x,b-y),angle=Math.atan2(b-y,a-x)
+tone([850,350,145,1200,650][k]||290,k===1?1050:45)
+if(!slow){
+from.animate([{translate:'0'},{translate:(a-x)*(k===0?.65:.09)+'px '+(b-y)*.25+'px'},{translate:'0'}],350)
+if(k===1)effect(x-68,y-68,'width:132px;height:132px;border-radius:50%;border:2px solid cyan;box-shadow:inset 0 0 30px cyan',[{scale:.2},{scale:1},{opacity:0}],660)
+else effect(x,y,'height:'+ (k===2?7:3)+'px;width:'+d+'px;transform-origin:left;transform:rotate('+angle+'rad);background:white;box-shadow:0 0 10px 4px '+c,[{scale:'0 1'},{scale:'1 1'},{opacity:0}],290)
+}
+await delay(145)
+if(!slow){
+to.animate([{filter:'brightness(4)',translate:'4px'},{filter:'brightness(1)',translate:'0'}],190)
+if(kill||k===2)arena.animate([{translate:'-3px'},{translate:'4px'},{translate:'-2px'},{translate:'0'}],170)
+for(let i=0;i<(kill?42:13);i++){let r=Math.random()*6.28,l=Math.random()*(kill?100:52);effect(a,b,'width:4px;height:4px;background:'+(kill?'gold':c)+';box-shadow:0 0 6px '+c,[{scale:2},{translate:Math.cos(r)*l+'px '+Math.sin(r)*l+'px',opacity:0}],300+Math.random()*370)}
+if(kill){tone(115,24);effect(a-38,b-38,'width:76px;height:76px;background:radial-gradient(white,gold,orangered,transparent 70%)',[{scale:.1},{scale:1.6},{opacity:0}],440)}
+}
+effect(a-18,b-30,'font:bold 26px Arial;text-shadow:0 2px 6px black',[{opacity:1},{translate:'0 -35px',opacity:0}],780,k===1?'+'+amount:amount?'−'+amount:'Blok')
+await delay(170)
+}
+function retarget(){if(!en[target]?.hp)target=en.findIndex(e=>e.hp)}
+async function play(){
+if(use.disabled||busy||target<0)return
+busy=true;let k=held.splice(pick,1)[0],a=adjusted(k);last=k;pick=-1;energy-=costs[k];draw(nameOf(k))
+if(a.d||a.p||a.w){
+await Promise.all(en.map(async(e,i)=>{
+if(!e.hp||(!a.all&&i!==target))return
+let d=(a.d||0)+(shield&&a.bonus||0)+(e.b&&a.hunt||0)+(hp<=16&&a.rage||0)
+let blocked=Math.min(e.armor,d);e.armor-=blocked;d-=blocked;e.h+=a.h||0;if(e.h>=5){e.h-=5;d+=12}
+await attack(jin,units[i],k,Math.min(e.hp,d),d>=e.hp)
+e.hp=Math.max(0,e.hp-d);e.p+=a.p||0;if(a.b){e.b+=a.b;e.t=2}
+e.atk=Math.max(0,e.atk-(a.w||0))
+}))
+}else await attack(jin,jin,1,a.s||a.l||a.e,false)
+shield+=a.s||0;hp=Math.min(40,hp+(a.l||0));energy+=a.e||0;pile.push(k)
+retarget();busy=false;draw(nameOf(k)+' · '+desc(a));if(target<0)finish()
+}
+async function endTurn(){
+if(busy||!hp||target<0)return
+busy=true;pick=-1;let old=hp
+for(let [i,e] of en.entries())if(e.hp&&tick(e)){
+let d=tick(e);draw('Gif en bloeding · '+d+' schade')
+await attack(units[i],units[i],5,d,d>=e.hp)
+e.hp=Math.max(0,e.hp-d);e.p=Math.max(0,e.p-1);if(e.t&&!--e.t)e.b=0
+}
+retarget();if(target<0){busy=false;draw('Perron vrij');finish();return}
+for(let [i,e] of en.entries())if(e.hp&&e.atk){
+draw(e.name+' valt aan');let loss=Math.max(0,e.atk-shield)
+await attack(units[i],jin,-1,loss,hp<=loss)
+shield=Math.max(0,shield-e.atk);hp=Math.max(0,hp-loss);e.atk=0
+if(!hp){busy=false;draw('Uitgeschakeld');finish();return}
+}
+if(turn%2===0&&en.some(e=>e.hp&&e.id===5)){let friend=en.find(e=>e.hp&&e.id!==5)||en.find(e=>e.hp);friend.hp=Math.min(friend.max,friend.hp+4)}
+pile.push(...held);held=[];while(held.length<4){if(!deck.length){deck=shuffle(pile);pile=[]}held.push(deck.pop())}
+turn++;shield=0;plan()
+busy=false;draw(old>hp?'Je verloor '+(old-hp)+' levens.':'Aanval geblokkeerd!')
+}
+function row(k,action,up=false){
+return '<button class=row style="--a:'+colors[ranks[k]]+'" onclick="'+action+'('+k+')">'+art(k)+'<span><b style="color:var(--a)">'+names[k]+(up?'+':'')+' · '+costs[k]+' energie</b><br>'+rarity[ranks[k]]+'<br>'+(up?desc(spec(k,0))+' → ':'')+desc(spec(k,+up))+'</span></button>'
+}
+function finish(){
+for(let modal of [detail,book,road,help])modal.close();phase=hp&&round<8?'reward':'done'
+let html='<h2>'+(!hp?'Blut':round===8?'De Bank verslagen!':'Kies een kaart')+'</h2><p>Gevecht '+round+' / 8 · '+turn+' beurten · '+hp+' HP</p>'
+if(!hp)html+='<p>Je reeks is voorbij. Je begint opnieuw met 40 HP en acht basiskaarten.</p>'
+else if(round<8){let heal=Math.min(4,40-hp);hp+=heal;let cash=elite?38:18;credits+=cash;html+='<p>+'+cash+' ♢ · Herstel +'+heal+' · Nu '+hp+'/40 HP</p>'
+offers=shuffle(ids.filter(k=>!owned.includes(k)&&(ranks[k]<2||elite)))
+let special=offers.find(k=>ranks[k]===(elite?2:1))
+if(special!=null)offers=[special,...offers.filter(k=>k!==special)]
+html+=offers.slice(0,3).map(k=>row(k,'take')).join('')+'<button onclick="take(-1)">Overslaan</button>'
+}else html+='<p>'+owned.length+' unieke kaarten · '+plus.size+' upgrades</p>'
+if(!hp||round===8)html+='<button onclick="lobby()">Nieuwe reeks</button>'
+result.innerHTML=html;result.showModal();result.scrollTop=0
+}
+function take(k){
+if(phase!=='reward')return
+if(k>=0)owned.push(k)
+if(![3,6].includes(round)){toMap();return}
+phase='chest'
+result.innerHTML='<h2>Gouden kist</h2><svg class=loot viewBox="0 0 120 90"><path fill="#442650" stroke="#ffca41" stroke-width="4" d="M5 33L21 12H99L115 33V77H5Z"/><path fill="#ffb400" d="M17 25H103V32H17ZM6 40H114V47H6ZM15 48H26V76H15ZM94 48H105V76H94Z"/><path fill="#19132b" stroke="#54ffef" stroke-width="3" d="M45 31H75V59H45Z"/><path fill="#54ffef" d="M53 41H67V48H53Z"/></svg><p>Kies één beloning. Je hebt '+hp+' van 40 HP.</p><button onclick="showUpgrades()">Kaart verbeteren</button><button onclick="repair()" '+(hp===40?'disabled':'')+'>Herstel '+Math.min(14,40-hp)+' HP</button><p><button onclick="toMap()">Kist overslaan</button></p>'
+result.scrollTop=0
+}
+function repair(){if(phase!=='chest')return;hp=Math.min(40,hp+14);toMap()}
+function showUpgrades(){
+if(phase!=='chest')return
+phase='upgrade'
+
+result.innerHTML='<button onclick="backChest()">Terug</button><h2>Kies één upgrade</h2><p>Geldig voor de rest van je reeks.</p>'+owned.filter(i=>!plus.has(i)).map(i=>row(i,'upgrade',true)).join('')
+result.scrollTop=0
+}
+function backChest(){phase='reward';take(-1)}
+function upgrade(k){
+if(phase!=='upgrade'||plus.has(k)||!owned.includes(k))return
+phase='upgraded' 
+plus.add(k);result.innerHTML='<h2>'+nameOf(k)+' klaar</h2><p>'+desc(spec(k))+'</p><button onclick="toMap()">Naar de kaart</button>'
+}
+result.oncancel=e=>e.preventDefault()
+lobby()
+</script></html>
