@@ -118,7 +118,17 @@ dialog,button,#city button{border-color:#42635a;background:#102e2a}button{backgr
 i,i b{transform:none;box-shadow:none;border-radius:8px}#hand button,#list button,figure{background:#fff6e3;color:#153a34;align-items:center;border:0}figure{position:relative;display:grid;place-items:center;font:54px Georgia}sub{position:absolute;right:6px;top:3px;font:bold 20px Georgia}#hand .chosen{outline:3px solid var(--y);box-shadow:none;transform:translateY(-8px)}#hand small{color:#8f4338}em{background:#164f43;color:white;box-shadow:none;z-index:1;border-radius:50%;line-height:21px}
 #info,aside{color:#c2d6d1}#stats{padding:12px 0;font:11px system-ui}footer button{padding:0 6px}#use,#dock .go,#result .go,#city .selected{background:var(--y)}
 @media(max-height:730px){#jin,#bee.foe,#mech.foe{width:20%;bottom:21%}.grid svg{height:11dvh}.brand{display:none}#hand{height:126px}}
-</style>
+ 
+.active .actor{outline:none}
+.foe.active:after{display:block;position:absolute;inset:auto 3% -1% 3%;height:9%;border:2px solid #ffda84;box-shadow:0 0 9px #fbb85066;z-index:0;pointer-events:none}
+.actor{position:relative;z-index:1;animation:none}
+.actor svg g{transform-origin:0 0}
+@media(prefers-reduced-motion:no-preference){.actor svg{animation:breathe 2.4s ease-in-out infinite alternate;transform-origin:50% 94%}#bee svg{animation-delay:-1s}#mech svg{animation-duration:1.75s}}
+@keyframes breathe{to{scale:1.015 .97}}
+#jin,#bee.foe,#mech.foe{width:min(28%,15dvh);bottom:23%}#mech.foe{left:69%}#bee.foe{left:37%}#bee.solo{left:61%;width:min(32%,17dvh);bottom:24%}
+#bee.solo.elite{width:min(36%,19dvh);left:59%}
+@media(max-height:760px){#jin,#bee.foe,#mech.foe,#bee.solo.elite{width:min(25%,13dvh);bottom:20%}}
+#bee.solo.fly,#bee.foe.fly{bottom:23%}</style>
 <main><header><strong>Velvet Ace</strong><button id=stage onclick="routeView()"></button><button id=sound onclick="toggle()">Audio uit</button><button onclick="help.showModal()">?</button></header>
 <div id=arena><section><div><span id=who></span> <span id=life></span><i><b id=bar></b></i></div></section>
 <div id=jin><div class=actor></div></div>
@@ -127,7 +137,7 @@ i,i b{transform:none;box-shadow:none;border-radius:8px}#hand button,#list button
 <nav><span id=guard></span><span id=intent></span></nav></div>
 <div id=info></div><div id=hand></div>
 <footer><div id=power></div><button id=use onclick="play()">Speel kaart</button><button onclick="endTurn()">Einde beurt</button></footer><aside id=stats onclick="guide(true)"></aside></main>
-<dialog id=hall></dialog><dialog id=help><h2>Velvet Ace · 1.0</h2><p><button onclick="guide(false)">30 kaarten</button><button onclick="guide(true)">Mijn deck</button></p>
+<dialog id=hall></dialog><dialog id=help><h2>Velvet Ace · 1.1</h2><p><button onclick="guide(false)">30 kaarten</button><button onclick="guide(true)">Mijn deck</button></p>
 <p><button onclick="routeView()">Route en vijanden</button></p>Speel dezelfde waarde voor +5 schade of hetzelfde symbool voor +3 schild ten opzichte van de vorige kaart in deze beurt. Tik op een doel, kies een kaart en tik op Speel kaart. Schild vervalt na je beurt. Versla acht groepen. Volg de gele lijnen naar de Bank. Bekijk een locatie en kies Ga hierheen. Je verdient 18 fiches per gevecht en 38 voor een elite. Alleen elites garanderen een legendarische kaart bij de beloningen. Na een overwinning herstel je 4 HP, tot maximaal 40. Alleen in kisten na gevecht 3 en 6 kun je één kaart verbeteren of 14 HP herstellen. Bij verlies vervallen alle kaarten en upgrades van deze reeks. De pagina herladen start ook een nieuwe reeks.
 <p>Het pantser van vijanden vangt directe schade op. Gif en bloeding gaan erdoorheen. Tik bovenin op het gevechtsnummer voor de aanvalspatronen.</p>
 <p>Gif doet vóór de aanval schade en neemt daarna met 1 af. Bloeding doet twee beurten schade. Hitte ontploft bij 5 voor 12 schade. Bluf verlaagt de huidige aanval.</p>
@@ -253,8 +263,37 @@ phase='deal';panel('Transactie voltooid',msg+'<br>'+hp+' HP · '+credits+' ♢')
 const heroes=['Joker','Koning','Vrouw','Boer'],perks=['+1 energie in beurt één','Start met 6 schild','Herstel 1 HP vanaf beurt 2','+2 per directe aanval']
 let hero=0,last=-1
 function portrait(i){
-let red=['#286f65','#972f42','#ba4553','#265478','#834030','#57365b'][i%6],gold='#edbf72',ink='#112829',hat=i===0?'M14 43Q3 0 34 22Q43 -6 57 19Q90 2 86 43L68 29L62 40H34L29 29Z':i===1||i===2||i>=13?'M24 39L17 12L37 25L50 5L63 25L83 12L76 39Z':'M15 38L29 31L28 11L72 11L73 31L86 38Z'
-return `<svg viewBox="0 0 100 120"><rect x="2" y="2" width="96" height="116" rx="11" fill="${i<4?'#fff1d2':ink}" stroke="${gold}" stroke-width="2"/><circle cx="50" cy="58" r="44" fill="${red}"/><path fill="${ink}" d="M19 80L28 32H72L81 80Z"/><path fill="${gold}" d="M8 106Q50 44 92 106Z"/><path fill="${red}" d="M10 109L29 78L50 97L71 78L90 109Z"/><path fill="#ffe2ac" d="M30 37H70L66 66L50 81L34 66Z"/><path fill="${ink}" d="M30 44L47 50V55L33 52ZM70 44L53 50V55L67 52ZM43 65L57 63L50 69Z"/><path fill="${gold}" stroke="${ink}" stroke-width="2" d="${hat}"/><path fill="${red}" d="M50 19L56 27L50 35L44 27Z"/><text x="50" y="106" text-anchor="middle" fill="#fff3cf" font-size="21">${'★♠♥♣23456789JQKA'[i]}</text></svg>`
+const D='#101c28',G='#ffd078',W='#fff0ce',R='#e24152',B='#38455b',M='#66e3c2',L='#b398fa',S='#bcd9e1',O='#ff853a'
+const C=[M,R,'#e84c7e','#3785be','#516681',W,B,'#9b69dc','#d43f52','#278879',O,M,'#b66a40','#7947ab','#a32049','#c98236'][i]
+const p=(f,d,w=2)=>'<path fill="'+f+'" stroke-width="'+w+'" d="'+d+'"/>',e=(x,y,r,f,h=r)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+r+'" ry="'+h+'" fill="'+f+'"/>',line=(f,w,d)=>'<path fill="none" stroke="'+f+'" stroke-width="'+w+'" d="'+d+'"/>'
+const star=(x,y)=>p(W,'M'+x+' '+y+'l2 6 5 2-5 2-2 6-2-6-5-2 5-2Z',0)
+const boots=(a,b)=>line(D,12,'M43 98L'+a+' 124h-7M59 98L'+b+' 124h8')+line(B,5,'M43 99L'+a+' 116M59 99L'+b+' 116')
+const eyes=(f=G)=>p(f,'M40 43l10 4-2 5-6-2ZM65 43l-10 4 2 5 6-2Z',0)
+const face=(f=D)=>e(51,42,22,f,23)+eyes()
+const coat=(f=C)=>p(f,'M31 66L49 57 70 65 78 101 55 108 49 95 39 108 23 103Z')+p(W,'M39 62L59 61 51 84Z')+p(D,'M30 85L69 85 70 92 28 92Z')+e(50,89,5,G)
+const arm=(d,x,y,f=C)=>line(D,16,d)+line(f,11,d)+e(x,y,8,W)
+const crown=p(G,'M25 35L18 10 39 22 50 3 62 22 83 10 75 35Z')+p(R,'M50 14l6 9-6 7-6-7Z')
+const cane=line(G,4,'M89 46L86 126')+e(89,44,8,G)
+const card=p(W,'M77 54L72 30 88 27 93 51Z')+p(R,'M82 34l5 5-3 7-5-6Z',0)
+let body=[
+()=>boots(28,66)+p(R,'M37 69Q6 58 8 103L26 91 19 113 49 90Z')+coat()+arm('M35 73L18 62 14 51',14,51,R)+arm('M66 70L84 77',84,77)+line(G,4,'M82 98L92 43')+star(92,30)+face(W)+p(D,'M29 40L74 39 65 54 41 54Z')+eyes(M)+p(R,'M31 34Q14 21 9 44Q4 1 43 20L54 33Z')+p(C,'M40 33Q59 -9 91 27Q72 17 67 36Z')+e(9,43,5,G)+e(91,27,5,G)+p(R,'M46 57Q59 63 64 54Z',1),
+()=>boots(33,68)+p(R,'M23 58L75 58 90 119 11 119Z')+coat(G)+arm('M31 71L19 89',19,89)+arm('M65 70L86 76',86,76)+cane+face('#b56938')+p('#733828','M27 39L39 53 53 50 65 54 74 40 73 66 52 83 30 66Z')+p(G,'M52 51Q41 46 32 59L51 56 70 60Q65 49 52 51Z')+crown+e(89,43,5,R),
+()=>boots(44,55)+p('#691939','M25 52Q1 75 9 116L86 116 71 38Z')+p(C,'M33 59L65 59 58 84Q66 104 85 119L19 119Q40 90 33 59Z')+p(G,'M48 87L59 86 69 117 38 117Z')+arm('M36 67L19 81 30 87',30,87)+arm('M64 68L81 61',81,61)+p(R,'M82 57C49 40 78 23 82 40C97 21 109 43 82 57Z')+face('#ffd2ac')+p('#50223a','M24 70Q9 9 50 19Q83 14 75 67L61 32Q53 44 31 44Z')+e(46,47,2,D)+e(62,47,2,D)+e(54,56,3,R,1)+p(G,'M30 26L26 8 43 18 51 4 60 17 73 10 69 27Z')+e(51,20,4,C),
+()=>boots(24,72)+p(C,'M36 55Q10 51 2 86L27 79 15 102 46 80Z')+coat()+arm('M32 68L15 86',15,86)+arm('M65 72L79 81',79,81)+p(S,'M77 78L88 31 99 15 97 38 84 80Z')+line(G,5,'M69 74L93 81')+face()+p(C,'M24 42Q22 12 59 20L82 39Z')+p(G,'M32 33Q25 2 5 6Q10 26 32 33Z')+p(M,'M24 54L67 60 51 73 28 67Z'),
+()=>boots(17,74)+e(22,76,19,'#b67c44',25)+e(22,73,9,G)+p(C,'M32 69L64 63 78 100 19 102Z')+arm('M59 78L83 89',83,89)+e(87,80,10,G)+p(C,'M15 66Q19 27 62 21Q84 36 78 65L52 76Z')+p(D,'M29 53Q52 36 76 48L68 62 38 64Z')+p(M,'M40 52l12 4-4 4-6-2ZM68 49l-11 6 4 4 6-4Z',0)+p(R,'M26 63L71 65 50 79Z'),
+()=>boots(39,59)+arm('M35 68L13 80',13,80)+arm('M64 67L84 58',84,58)+coat(R)+face()+p(D,'M26 41Q20 4 57 17L78 11 68 33Z')+line(S,3,'M33 29L62 21')+p(W,'M35 58L51 64 65 57 65 72 51 66 35 73Z')+card,
+()=>boots(24,74)+p(B,'M6 57L36 47 67 47 95 59 87 101 15 101Z')+p(W,'M32 53L69 53 51 82Z')+p(R,'M50 54l6 8-5 13-6-13Z')+e(51,34,19,'#a76444',22)+p(D,'M29 29L74 29 68 40 56 40 51 35 46 40 34 40Z')+line(S,2,'M36 36l5-5M60 36l5-5')+arm('M16 71L23 91 71 77',71,77)+arm('M85 70L78 90 32 77',32,77),
+()=>boots(41,72)+coat()+arm('M32 70L14 76',14,76)+arm('M66 73L83 59',83,59)+card+face()+p(C,'M13 44L31 31 36 11 67 14 76 29 91 34Z')+line(G,5,'M32 29L71 24')+p(W,'M42 54L65 51Q60 65 42 54Z')+e(19,63,12,L)+e(16,60,2,D)+e(22,66,2,D),
+()=>boots(16,79)+coat(D)+arm('M32 70L15 86',15,86)+arm('M68 69L83 81',83,81)+p(S,'M11 80L4 44 17 61 19 80ZM80 74L91 41 96 65 88 78Z')+face()+p(W,'M26 48L19 17 35 24 31 6 50 21 65 4 66 23 83 15 71 38 43 33Z')+p(R,'M26 53L71 53 57 75 29 67 5 54Z'),
+()=>boots(32,69)+e(49,83,32,C,30)+p(W,'M29 70H67L75 109H24Z')+arm('M24 72L13 94',13,94)+arm('M73 73L86 67',86,67)+p(M,'M79 60L77 39 83 34 83 21 91 21 91 34 97 40 95 60Z')+e(47,39,24,'#edac71')+p('#73382b','M21 34Q8 9 44 17Q76 1 71 28Z')+e(41,40,2,D)+e(59,40,2,D)+p(D,'M49 49Q30 42 21 56Q38 62 49 53Q63 63 77 51Q65 44 49 49Z')+e(50,66,5,G),
+()=>boots(31,66)+coat(B)+arm('M31 70L15 83',15,83)+arm('M68 68L86 69',86,69)+p(R,'M82 61Q60 48 82 22L83 36 90 10Q110 49 82 61Z')+p(G,'M83 58Q74 45 90 35L89 53Z')+face()+p(O,'M26 43Q14 29 31 6L34 25 54 2 52 21 67 10 76 41Z')+e(43,45,9,R)+e(63,45,9,R)+e(43,45,5,G)+e(63,45,5,G)+p(B,'M42 56H63L61 70H45Z'),
+()=>boots(45,59)+coat()+arm('M32 70L26 84',26,84)+arm('M64 69L76 85',76,85)+e(50,41,23,W,26)+p(C,'M21 33Q17 2 55 15L76 9 69 29 88 35Z')+e(40,44,12,D)+e(65,44,12,D)+e(40,44,8,M)+e(65,44,8,M)+p(D,'M29 70H73V99H29Z')+line(G,4,'M34 78H68M34 89H68')+line(M,8,'M41 78h5M55 89h8'),
+()=>boots(27,74)+coat()+arm('M32 70L15 91',15,91)+face()+p(C,'M6 38L29 27 35 8 50 15 68 8 74 28 91 36Z')+e(51,30,6,G)+p(R,'M21 54L72 55 50 81Z')+arm('M61 69L80 67',80,67)+p(S,'M69 52H99V61H83L79 73H70Z')+e(69,47,5,G),
+()=>boots(31,72)+p(C,'M28 52L75 56 85 115 56 102 16 117Z')+coat(D)+arm('M32 72L17 84',17,84)+arm('M66 70L86 80',86,80)+cane+face()+p(C,'M19 38L33 32 27 3 73 3 68 32 82 38Z')+line(G,5,'M33 28H68')+e(62,48,9,G)+e(62,48,5,D)+line(G,2,'M70 48Q83 68 62 78')+p(W,'M31 53L49 56 68 53 51 65Z'),
+()=>boots(41,59)+p(R,'M31 67L5 29 51 50 94 27 72 69 98 120 62 111 50 125 23 111 3 121Z')+coat(D)+arm('M32 70L15 61',15,61)+arm('M65 70L85 59',85,59)+e(51,39,21,W,27)+p(D,'M28 47Q11 2 51 12Q90 2 73 47L65 26 51 41 35 26Z')+eyes(R)+p(D,'M42 54L61 54 55 62 49 62Z')+e(51,70,6,R),
+()=>boots(21,77)+line(G,22,'M19 63L11 87M80 63L90 87')+e(13,91,12,B)+e(87,91,12,B)+p(G,'M15 34H85V104H15Z')+p(B,'M21 40H79V97H21Z')+e(50,72,22,G)+e(50,72,16,D)+line(G,5,'M50 58V86M36 72H64')+e(50,72,7,G)+p(R,'M29 58L45 62V69L30 66ZM71 58L55 62V69L70 66Z')+crown+star(86,23)
+][i]()
+return `<svg viewBox="-4 0 108 136" stroke="${D}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="127" rx="43" ry="7" stroke="none" fill="#041615" opacity=".58"/><g transform="${i>=4?'translate(100 0) scale(-1 1)':'translate(0 0)'}">${body}</g></svg>`
 }
 function lobby(){
 if(busy)return
